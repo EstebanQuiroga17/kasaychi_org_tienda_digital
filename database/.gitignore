@@ -1,0 +1,6 @@
+# Variables de entorno reales con credenciales locales
+.env
+
+# Datos persistentes locales si se usa bind mount
+pgdata/
+pgadmin_data/
