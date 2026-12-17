@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/ui/FadeIn.tsx';
 import StaggerContainer, { StaggerItem } from '../components/ui/StaggerContainer.tsx';
@@ -88,10 +88,19 @@ const objectives = [
         <FadeIn client:load delay={0.3} direction="right">
           <div class="relative">
             <div class="absolute -inset-4 bg-ancestral-gold/20 blur-2xl"></div>
-            <div class="relative overflow-hidden shadow-2xl group cursor-pointer" onclick="openVideoModal()">
+            <div
+              role="button"
+              tabindex="0"
+              aria-label="Ver video promocional del Proyecto de Vinculación"
+              class="relative overflow-hidden shadow-2xl group cursor-pointer"
+              onclick="openVideoModal()"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideoModal();}"
+            >
               <img 
                 src="https://img.youtube.com/vi/jyadaQmhU8Y/maxresdefault.jpg" 
                 alt="Video Promocional del Proyecto"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-institutional-blue/40 group-hover:bg-institutional-blue/30 transition-colors flex items-center justify-center">
@@ -113,27 +122,27 @@ const objectives = [
   </section>
 
   <!-- Institutional Info -->
-  <section class="py-20 bg-paper border-b border-slate-200">
+  <section class="py-20 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <FadeIn client:load>
-        <div class="bg-white p-8 lg:p-12 border border-slate-200">
+        <div class="bg-white p-8 lg:p-12 border border-stone-200">
           <div class="flex flex-col lg:flex-row lg:items-center gap-8 mb-8">
-            <div class="w-20 h-20 bg-white flex items-center justify-center shadow-lg border border-slate-200">
+            <div class="w-20 h-20 bg-white flex items-center justify-center shadow-lg border border-stone-200">
               <img src="/images/espe_logo.png" alt="Logo ESPE" class="w-16 h-16 object-contain" />
             </div>
             <div>
               <h2 class="text-3xl font-bold text-institutional-blue mb-2">Universidad de las Fuerzas Armadas ESPE</h2>
-              <p class="text-slate-500 text-lg font-serif">Departamento de Ciencias de la Computación</p>
+              <p class="text-stone-500 text-lg font-serif">Departamento de Ciencias de la Computación</p>
             </div>
           </div>
           
-          <div class="grid sm:grid-cols-2 gap-6 pt-8 border-t border-slate-200">
+          <div class="grid sm:grid-cols-2 gap-6 pt-8 border-t border-stone-200">
             <div class="flex items-center gap-4">
               <div class="w-14 h-14 bg-ancestral-gold/10 flex items-center justify-center">
                 <Calendar className="w-7 h-7 text-ancestral-gold" />
               </div>
               <div>
-                <p class="text-sm text-slate-500 font-medium uppercase tracking-wider">Inicio del Proyecto</p>
+                <p class="text-sm text-stone-500 font-medium uppercase tracking-wider">Inicio del Proyecto</p>
                 <p class="text-xl text-institutional-blue font-bold">Abril 2024</p>
               </div>
             </div>
@@ -142,7 +151,7 @@ const objectives = [
                 <Calendar className="w-7 h-7 text-institutional-blue" />
               </div>
               <div>
-                <p class="text-sm text-slate-500 font-medium uppercase tracking-wider">Finalización</p>
+                <p class="text-sm text-stone-500 font-medium uppercase tracking-wider">Finalización</p>
                 <p class="text-xl text-institutional-blue font-bold">Abril 2027</p>
               </div>
             </div>
@@ -163,7 +172,7 @@ const objectives = [
           <h2 class="text-4xl font-bold text-institutional-blue mb-6">
             Objetivos de Desarrollo <span class="text-ancestral-gold">Sostenible</span>
           </h2>
-          <p class="text-slate-600 text-lg font-serif">
+          <p class="text-stone-600 text-lg font-serif">
             Nuestro proyecto contribuye directamente a los ODS de las Naciones Unidas
           </p>
         </FadeIn>
@@ -172,18 +181,18 @@ const objectives = [
       <StaggerContainer client:load className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
         {ods.map((item) => (
           <StaggerItem client:load>
-            <div class="bg-white border border-slate-200 overflow-hidden hover:border-ancestral-gold/50 transition-all duration-300 group">
+            <div class="bg-white border border-stone-200 overflow-hidden hover:border-ancestral-gold/50 transition-all duration-300 group">
               <div class="bg-white p-6 flex items-center gap-6">
                 <div class="w-24 h-24 flex-shrink-0">
                   <img src={item.image} alt={`ODS ${item.number}`} class="w-full h-full object-contain" />
                 </div>
                 <div>
-                  <p class="text-slate-500 text-sm font-medium uppercase tracking-wider mb-1">ODS {item.number}</p>
+                  <p class="text-stone-500 text-sm font-medium uppercase tracking-wider mb-1">ODS {item.number}</p>
                   <h3 class="text-institutional-blue text-xl font-bold">{item.title}</h3>
                 </div>
               </div>
               <div class="p-6">
-                <p class="text-slate-600 leading-relaxed font-serif">{item.description}</p>
+                <p class="text-stone-600 leading-relaxed font-serif">{item.description}</p>
               </div>
             </div>
           </StaggerItem>
@@ -233,7 +242,7 @@ const objectives = [
   </section>
 
   <!-- Objectives Section -->
-  <section class="py-20 bg-paper border-b border-slate-200">
+  <section class="py-20 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <FadeIn client:load>
@@ -270,14 +279,14 @@ const objectives = [
           </FadeIn>
           {objectives.map((obj, index) => (
             <FadeIn client:load delay={0.2 + index * 0.1} direction="right">
-              <div class="bg-white p-6 border border-slate-200 hover:border-ancestral-gold/50 transition-all duration-300">
+              <div class="bg-white p-6 border border-stone-200 hover:border-ancestral-gold/50 transition-all duration-300">
                 <div class="flex gap-4">
                   <div class="w-12 h-12 bg-ancestral-gold/10 flex items-center justify-center flex-shrink-0">
                     <obj.icon className="w-6 h-6 text-ancestral-gold" />
                   </div>
                   <div>
                     <h4 class="text-lg text-institutional-blue font-bold mb-2">{obj.title}</h4>
-                    <p class="text-slate-600 text-sm leading-relaxed font-serif">{obj.description}</p>
+                    <p class="text-stone-600 text-sm leading-relaxed font-serif">{obj.description}</p>
                   </div>
                 </div>
               </div>
@@ -308,7 +317,7 @@ const objectives = [
                 <tool.icon className="w-8 h-8 text-white" />
               </div>
               <h3 class="text-xl font-bold text-institutional-blue mb-3">{tool.title}</h3>
-              <p class="text-slate-600 font-serif">{tool.description}</p>
+              <p class="text-stone-600 font-serif">{tool.description}</p>
             </div>
           </StaggerItem>
         ))}
@@ -345,11 +354,13 @@ const objectives = [
   </section>
 
   <!-- Video Modal -->
-  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-institutional-blue/95 backdrop-blur-sm" onclick="closeVideoModal()">
+  <div id="videoModal" role="dialog" aria-modal="true" aria-label="Video promocional del proyecto" class="fixed inset-0 z-50 hidden items-center justify-center bg-institutional-blue/95 backdrop-blur-sm" onclick="closeVideoModal()">
     <div class="relative w-full max-w-4xl mx-4" onclick="event.stopPropagation()">
       <button 
+        type="button"
+        aria-label="Cerrar video"
         onclick="closeVideoModal()"
-        class="absolute -top-12 right-0 text-white hover:text-ancestral-gold transition-colors"
+        class="absolute -top-12 right-0 text-white hover:text-ancestral-gold transition-colors cursor-pointer"
       >
         <X className="w-8 h-8" />
       </button>

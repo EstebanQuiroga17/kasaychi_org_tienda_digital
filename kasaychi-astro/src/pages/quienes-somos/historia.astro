@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import FadeIn from '../../components/ui/FadeIn.tsx';
 import StaggerContainer, { StaggerItem } from '../../components/ui/StaggerContainer.tsx';
@@ -102,10 +102,10 @@ const communities = [
   </section>
 
   <!-- Introduction -->
-  <section class="py-16 bg-paper border-b border-slate-200">
+  <section class="py-16 bg-paper border-b border-stone-200">
     <div class="max-w-4xl mx-auto px-8 text-center">
       <FadeIn client:load>
-        <p class="text-slate-600 text-lg leading-relaxed font-serif">
+        <p class="text-stone-600 text-lg leading-relaxed font-serif">
           La historia de la Comunidad Kasaychi está marcada por el esfuerzo colectivo, 
           la perseverancia y el compromiso con nuestras raíces ancestrales. Desde nuestra 
           conformación, hemos trabajado incansablemente por el bienestar de nuestras familias 
@@ -137,12 +137,12 @@ const communities = [
               <div class={`relative grid md:grid-cols-2 gap-8 items-center ${index % 2 === 1 ? 'md:text-right' : ''}`}>
                 {/* Content */}
                 <div class={`${index % 2 === 1 ? 'md:order-2' : ''}`}>
-                  <div class="bg-paper p-6 lg:p-8 border border-slate-200 hover:border-ancestral-gold/50 transition-all duration-300">
+                  <div class="bg-paper p-6 lg:p-8 border border-stone-200 hover:border-ancestral-gold/50 transition-all duration-300">
                     <span class="inline-block px-4 py-1 bg-ancestral-gold text-white text-sm font-bold uppercase tracking-wider mb-4">
                       {milestone.year}
                     </span>
                     <h3 class="text-2xl font-bold text-institutional-blue mb-3">{milestone.title}</h3>
-                    <p class="text-slate-600 leading-relaxed font-serif">{milestone.description}</p>
+                    <p class="text-stone-600 leading-relaxed font-serif">{milestone.description}</p>
                   </div>
                 </div>
                 
@@ -193,12 +193,12 @@ const communities = [
               <img 
                 src="/images/fondoLejano2.jpg" 
                 alt="Vista panorámica de Kasaychi"
-                class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                class="w-full h-auto object-cover transition-all duration-700"
               />
             </div>
-            <div class="absolute -bottom-6 -right-6 bg-white p-6 border border-slate-200">
+            <div class="absolute -bottom-6 -right-6 bg-white p-6 border border-stone-200">
               <p class="text-4xl font-bold text-ancestral-gold">753</p>
-              <p class="text-slate-600 text-sm uppercase tracking-wider">Habitantes</p>
+              <p class="text-stone-600 text-sm uppercase tracking-wider">Habitantes</p>
             </div>
           </div>
         </FadeIn>
@@ -207,7 +207,7 @@ const communities = [
   </section>
 
   <!-- Quote Section -->
-  <section class="py-20 bg-paper border-t border-slate-200">
+  <section class="py-20 bg-paper border-t border-stone-200">
     <FadeIn client:load>
       <div class="max-w-4xl mx-auto px-8 text-center">
         <blockquote class="relative">

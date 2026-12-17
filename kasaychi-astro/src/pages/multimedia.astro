@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/ui/FadeIn.tsx';
 import StaggerContainer, { StaggerItem } from '../components/ui/StaggerContainer.tsx';
@@ -59,7 +59,7 @@ const wisdom = [
   </section>
 
   <!-- Featured Videos -->
-  <section class="py-20 bg-paper border-b border-slate-200">
+  <section class="py-20 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <FadeIn client:load>
@@ -75,12 +75,18 @@ const wisdom = [
           <!-- Main Video -->
           <div class="lg:col-span-2">
             <div 
+              role="button"
+              tabindex="0"
+              aria-label={`Reproducir video: ${videos[0].title}`}
               class="relative overflow-hidden bg-institutional-blue aspect-video group cursor-pointer"
               onclick="playVideo(0)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playVideo(0);}"
             >
               <img 
                 src={videos[0].thumb} 
                 alt={videos[0].title}
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity"
               />
               <div class="absolute inset-0 flex items-center justify-center">
@@ -98,12 +104,18 @@ const wisdom = [
           <div class="space-y-4">
             {videos.slice(1).map((video, index) => (
               <div 
+                role="button"
+                tabindex="0"
+                aria-label={`Reproducir video: ${video.title}`}
                 class="relative overflow-hidden bg-institutional-blue aspect-video group cursor-pointer"
                 onclick={`playVideo(${index + 1})`}
+                onkeydown={`if(event.key==='Enter'||event.key===' '){event.preventDefault();playVideo(${index + 1});}`}
               >
                 <img 
                   src={video.thumb} 
                   alt={video.title}
+                  loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity"
                 />
                 <div class="absolute inset-0 flex items-center justify-center">
@@ -138,12 +150,18 @@ const wisdom = [
         {images.map((image, index) => (
           <StaggerItem client:load>
             <div 
+              role="button"
+              tabindex="0"
+              aria-label={`Ampliar fotografía: ${image.title}`}
               class="group relative aspect-square overflow-hidden cursor-pointer shadow-lg"
               onclick={`openImage(${index})`}
+              onkeydown={`if(event.key==='Enter'||event.key===' '){event.preventDefault();openImage(${index});}`}
             >
               <img 
                 src={image.src} 
                 alt={image.title}
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-institutional-blue/80 via-institutional-blue/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
@@ -190,11 +208,13 @@ const wisdom = [
   </section>
 
   <!-- Video Modal -->
-  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-institutional-blue/95 backdrop-blur-sm p-4" onclick="closeVideoModal()">
+  <div id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-institutional-blue/95 backdrop-blur-sm p-4" onclick="closeVideoModal()">
     <div class="relative w-full max-w-5xl" onclick="event.stopPropagation()">
       <button 
+        type="button"
+        aria-label="Cerrar video"
         onclick="closeVideoModal()"
-        class="absolute -top-12 right-0 text-white hover:text-ancestral-gold transition-colors"
+        class="absolute -top-12 right-0 text-white hover:text-ancestral-gold transition-colors cursor-pointer"
       >
         <X className="w-8 h-8" />
       </button>
@@ -209,18 +229,20 @@ const wisdom = [
   </div>
 
   <!-- Image Modal -->
-  <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-institutional-blue/95 backdrop-blur-sm p-4" onclick="closeImageModal()">
+  <div id="imageModal" role="dialog" aria-modal="true" aria-labelledby="imageTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-institutional-blue/95 backdrop-blur-sm p-4" onclick="closeImageModal()">
     <div class="relative w-full max-w-5xl" onclick="event.stopPropagation()">
       <button 
+        type="button"
+        aria-label="Cerrar imagen ampliada"
         onclick="closeImageModal()"
-        class="absolute -top-12 right-0 text-white hover:text-ancestral-gold transition-colors z-10"
+        class="absolute -top-12 right-0 text-white hover:text-ancestral-gold transition-colors z-10 cursor-pointer"
       >
         <X className="w-8 h-8" />
       </button>
       <div class="relative overflow-hidden shadow-2xl">
-        <img id="modalImage" src="" alt="Vista ampliada de imagen de la comunidad" class="w-full h-auto max-h-[80vh] object-contain mx-auto" />
+        <img id="modalImage" src={images[0].src} alt={images[0].title} loading="lazy" decoding="async" class="w-full h-auto max-h-[80vh] object-contain mx-auto" />
         <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-institutional-blue/90 to-transparent">
-          <h3 id="imageTitle" class="text-white text-xl font-bold"></h3>
+          <h3 id="imageTitle" class="text-white text-xl font-bold">{images[0].title}</h3>
         </div>
       </div>
     </div>

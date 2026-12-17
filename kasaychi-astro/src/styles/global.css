@@ -1,53 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
 @import "tailwindcss";
 
 /* ============================================
    THEME CONFIGURATION - Tailwind CSS v4
-   Paleta Institucional Elegante
+   Paleta Oscura Orgánica Andina: Noche de Páramo, Tierra y Tradición
    ============================================ */
 @theme {
-  /* Colores principales */
-  --color-paper: #F9F7F2;
-  --color-institutional-blue: #1A365D;
-  --color-ancestral-gold: #C5A059;
-  
-  /* Colores Wiphala */
-  --color-wiphala-red: #FF0000;
-  --color-wiphala-orange: #FF8C00;
-  --color-wiphala-yellow: #FFFF00;
-  --color-wiphala-white: #FFFFFF;
-  --color-wiphala-green: #008000;
-  --color-wiphala-blue: #0000FF;
-  --color-wiphala-violet: #4B0082;
-  
-  /* Font families */
-  --font-family-sans: 'Plus Jakarta Sans', sans-serif;
+  /* Nivel 0 — Lienzo base: Noche de Páramo / Bosque Profundo */
+  --color-paper: #0E1712;
+  /* Nivel 1 — Superficie elevada: Piedra y Musgo Nocturno */
+  --color-surface: #15221A;
+  /* Nivel 2 — Tarjetas e inputs interactivos */
+  --color-surface-card: #1B2B21;
+  /* Color primario de bloques destacados: Bosque Andino */
+  --color-institutional-blue: #1F3327;
+  /* Color de acción para botones sólidos (contraste AA >5.3:1 con texto blanco) */
+  --color-ancestral-gold: #9A5527;
+  /* Trigo Dorado / Sol Andino (contraste AAA >8.2:1 sobre fondos oscuros) */
+  --color-andean-wheat: #DFA960;
+  /* Niebla de Páramo para textos secundarios */
+  --color-paramo-mist: #C9D3CC;
+
+  /* Tipografía */
+  --font-family-sans: 'Source Sans 3', sans-serif;
   --font-family-serif: 'Lora', serif;
-  
-  /* Animaciones */
-  --animate-fade-in: fade-in 0.8s ease-out forwards;
-  --animate-slide-up: slide-up 0.8s ease-out forwards;
+
+  /* Animaciones mesuradas */
+  --animate-fade-in: fade-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-slide-up: slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ============================================
-   BASE STYLES
+   BASE & BROWSER SURFACES (DARK MODE)
    ============================================ */
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Source Sans 3', sans-serif;
   background-color: var(--color-paper);
-  color: #0f172a;
+  color: #F2EFE9;
+  caret-color: var(--color-andean-wheat);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background-color: var(--color-ancestral-gold);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-andean-wheat);
+  outline-offset: 2px;
+}
+
+/* Scrollbar oscura integrada al tema */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C4235;
+  border: 2px solid #0E1712;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9A5527;
+}
+
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Source Sans 3', sans-serif;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 p {
@@ -56,77 +89,199 @@ p {
 }
 
 /* ============================================
-   WIPHALA BORDER
+   ELEVACIÓN DE SUPERFICIES Y CONTRASTE EN TEMA OSCURO
+   Remapea superficies claras, bordes y textos para garantizar
+   coherencia visual y contraste WCAG AA/AAA en las 20 páginas.
    ============================================ */
-.wiphala-border {
-  background: linear-gradient(to right, 
-    #FF0000 14.28%, 
-    #FF8C00 14.28%, #FF8C00 28.56%, 
-    #FFFF00 28.56%, #FFFF00 42.84%, 
-    #FFFFFF 42.84%, #FFFFFF 57.12%, 
-    #008000 57.12%, #008000 71.4%, 
-    #0000FF 71.4%, #0000FF 85.68%, 
-    #4B0082 85.68%);
-  height: 4px;
+.bg-white {
+  background-color: var(--color-surface) !important;
+}
+
+.bg-white\/50 {
+  background-color: rgba(21, 34, 26, 0.65) !important;
+}
+
+.bg-white\/95,
+.bg-white\/90 {
+  background-color: rgba(21, 34, 26, 0.94) !important;
+}
+
+.bg-stone-100,
+.bg-stone-50 {
+  background-color: var(--color-surface-card) !important;
+}
+
+/* Textos principales y secundarios sobre superficies oscuras */
+.text-institutional-blue,
+.text-stone-900,
+.text-stone-800 {
+  color: #F2EFE9 !important;
+}
+
+.text-stone-700,
+.text-stone-600 {
+  color: #C8C2B6 !important;
+}
+
+.text-stone-500,
+.text-stone-400 {
+  color: #9E9689 !important;
+}
+
+/* En tema oscuro, cualquier texto o ícono con .text-ancestral-gold usa Trigo Dorado (#DFA960) para contraste >7.5:1 */
+.text-ancestral-gold {
+  color: var(--color-andean-wheat) !important;
+}
+
+/* Botones claros sobre bloques oscuros mantienen contraste nítido */
+a.bg-white.text-institutional-blue,
+button.bg-white.text-institutional-blue {
+  background-color: #1B2B21 !important;
+  color: #F2EFE9 !important;
+  border: 1px solid #354D3E !important;
+}
+
+a.bg-white.text-institutional-blue:hover,
+button.bg-white.text-institutional-blue:hover {
+  border-color: var(--color-andean-wheat) !important;
+  color: var(--color-andean-wheat) !important;
+}
+
+/* Bordes y divisores arquitectónicos oscuros */
+.border-stone-200,
+.border-stone-300,
+.border-stone-300\/80,
+.border-stone-100 {
+  border-color: #283A2F !important;
+}
+
+.divide-stone-200 > :not(:last-child),
+.divide-stone-100 > :not(:last-child) {
+  border-color: #283A2F !important;
+}
+
+/* Controles de formulario en tema oscuro */
+input,
+select,
+textarea {
+  color: #F2EFE9;
+}
+
+/* Estados semánticos adaptados a superficie oscura */
+.bg-emerald-50,
+.bg-emerald-50\/50 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+
+.text-emerald-800,
+.text-emerald-900,
+.text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+.border-emerald-200,
+.border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+.bg-amber-50 {
+  background-color: rgba(217, 167, 96, 0.14) !important;
+}
+
+.text-amber-800,
+.text-amber-900,
+.text-amber-700 {
+  color: #FCD34D !important;
+}
+
+.border-amber-300 {
+  border-color: rgba(217, 167, 96, 0.4) !important;
+}
+
+.bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+.text-red-900,
+.text-red-600 {
+  color: #FCA5A5 !important;
 }
 
 /* ============================================
-   CHACANA PATTERN
+   BORDE SUPERIOR SOBRIO
+   ============================================ */
+.wiphala-border {
+  background-color: var(--color-ancestral-gold);
+  height: 3px;
+}
+
+/* ============================================
+   CHACANA PATTERN (Sutil en trigo dorado sobre fondo oscuro)
    ============================================ */
 .chacana-bg {
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l5 5h5v5l5 5-5 5v5h-5l-5 5-5-5h-5v-5l-5-5 5-5v-5h5z' fill='%23C5A059' fill-opacity='0.05'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l5 5h5v5l5 5-5 5v5h-5l-5 5-5-5h-5v-5l-5-5 5-5v-5h5z' fill='%23DFA960' fill-opacity='0.035'/%3E%3C/svg%3E");
 }
 
 /* ============================================
    UTILITIES
    ============================================ */
 .section-divider {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #24352B;
 }
 
-/* Tracking utilities */
 .tracking-widest-custom {
   letter-spacing: 0.2em;
 }
 
-/* Grayscale hover effect for images */
 .img-grayscale {
-  filter: grayscale(100%);
-  transition: filter 0.7s ease;
+  filter: brightness(0.92) contrast(1.04);
+  transition: filter 0.6s ease;
 }
 
 .img-grayscale:hover {
-  filter: grayscale(0%);
+  filter: brightness(1) contrast(1);
+}
+
+/* ============================================
+   LOGO EN TEMA OSCURO (OPCIÓN A)
+   Convierte los trazos oscuros del PNG transparente a un tono
+   Blanco Cálido / Trigo Dorado luminoso sobre superficies oscuras.
+   ============================================ */
+.logo-andean-light {
+  filter: brightness(0) invert(1) sepia(24%) saturate(520%) hue-rotate(352deg) brightness(98%);
+  transition: filter 0.3s ease;
+}
+
+.group:hover .logo-andean-light,
+.logo-andean-light:hover {
+  filter: brightness(0) invert(1) sepia(45%) saturate(750%) hue-rotate(350deg) brightness(96%);
 }
 
 /* ============================================
    COMPONENT UTILITIES
    ============================================ */
 .btn-primary {
-  @apply bg-ancestral-gold text-white px-10 py-5 font-bold uppercase text-xs tracking-[0.2em] 
+  @apply bg-ancestral-gold text-white px-10 py-5 font-bold uppercase text-xs tracking-[0.2em]
          hover:bg-institutional-blue transition-all duration-300;
 }
 
 .btn-outline {
-  @apply flex items-center gap-3 font-bold uppercase text-xs tracking-[0.2em] 
-         text-institutional-blue hover:text-ancestral-gold transition-colors;
+  @apply flex items-center gap-3 font-bold uppercase text-xs tracking-[0.2em]
+         text-andean-wheat hover:text-white transition-colors;
 }
 
-/* Card hover effect */
 .card-editorial {
   @apply transition-all duration-300;
 }
 
 .card-editorial:hover h4 {
-  color: var(--color-ancestral-gold);
+  color: var(--color-andean-wheat);
 }
 
-/* Section label */
 .section-label {
-  @apply text-xs font-bold uppercase tracking-[0.3em] text-ancestral-gold;
+  @apply text-xs font-bold uppercase tracking-[0.3em] text-andean-wheat;
 }
 
-/* Gold accent line */
 .gold-line {
   @apply h-[1px] w-12 bg-ancestral-gold;
 }
@@ -144,12 +299,12 @@ p {
 }
 
 @keyframes slide-up {
-  from { 
-    opacity: 0; 
-    transform: translateY(40px); 
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

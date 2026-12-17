@@ -1,0 +1,8 @@
+{
+  "files": [
+    "kasaychi-astro/src/layouts/Layout.astro"
+  ],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

@@ -13,7 +13,7 @@ interface Props {
 const { 
   title, 
   description = "Comunidad Kasaychi - Inti Churi. Una comunidad indígena ancestral ubicada en Guaranda, Ecuador.",
-  image = "/images/KasaychiKunapak.png",
+  image = "/images/kasaychiLogo2.png",
   type = "website"
 } = Astro.props;
 
@@ -37,7 +37,7 @@ const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
   <meta name="author" content="Comunidad Kasaychi" />
   
   <link rel="canonical" href={canonicalURL} />
-  <link rel="icon" type="image/png" href="/images/KasaychiKunapak.png" />
+  <link rel="icon" type="image/png" href="/images/kasaychiLogo2.png" />
   
   <!-- Open Graph -->
   <meta property="og:type" content={type} />
@@ -53,7 +53,7 @@ const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
   <meta property="twitter:description" content={description} />
   <meta property="twitter:image" content={new URL(image, Astro.site)} />
   
-  <meta name="theme-color" content="#1A365D" />
+  <meta name="theme-color" content="#0E1712" />
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,7 +66,7 @@ const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
     "name": "Comunidad Kasaychi",
     "alternateName": "Inti Churi",
     "url": Astro.site?.toString(),
-    "logo": new URL("/images/KasaychiKunapak.png", Astro.site).toString(),
+    "logo": new URL("/images/kasaychiLogo2.png", Astro.site).toString(),
     "description": description,
     "foundingDate": "1981",
     "address": {
@@ -81,14 +81,11 @@ const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
     ]
   })} />
 </head>
-<body class="min-h-screen bg-paper text-slate-900 antialiased chacana-bg">
+<body class="min-h-screen bg-paper text-stone-900 antialiased chacana-bg">
   <!-- Skip Link para accesibilidad -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-institutional-blue text-white p-4 z-[70] font-bold uppercase text-xs tracking-wider">
     Saltar al contenido principal
   </a>
-  
-  <!-- Wiphala Border -->
-  <div class="wiphala-border fixed top-0 w-full z-[60]"></div>
   
   <Header />
   <main id="main-content" class="flex-1">

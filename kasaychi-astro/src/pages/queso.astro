@@ -61,7 +61,7 @@ const stats = [
           <FadeIn client:load>
             <div class="flex items-center gap-2 mb-6">
               <div class="w-12 h-12 bg-white/10 flex items-center justify-center">
-                <img src="/images/KasaychiKunapak.png" alt="IntiChuri" class="w-8 h-8 object-contain" />
+                <img src="/images/kasaychiLogo2.png" alt="IntiChuri" class="w-9 h-9 object-contain logo-andean-light" />
               </div>
               <span class="text-ancestral-gold font-bold uppercase tracking-wider text-xs">Producto de la Comunidad Kasaychi</span>
             </div>
@@ -105,14 +105,14 @@ const stats = [
   </section>
 
   <!-- Stats Section -->
-  <section class="py-16 bg-white border-b border-slate-200">
+  <section class="py-16 bg-white border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <StaggerContainer client:load className="grid md:grid-cols-3 gap-8">
         {stats.map((stat) => (
           <StaggerItem client:load>
             <div class="text-center">
               <p class="text-5xl lg:text-6xl font-bold text-ancestral-gold mb-2">{stat.value}</p>
-              <p class="text-slate-600 font-medium uppercase tracking-wider">{stat.label}</p>
+              <p class="text-stone-600 font-medium uppercase tracking-wider">{stat.label}</p>
             </div>
           </StaggerItem>
         ))}
@@ -121,7 +121,7 @@ const stats = [
   </section>
 
   <!-- Featured Product -->
-  <section id="productos" class="py-20 bg-paper border-b border-slate-200">
+  <section id="productos" class="py-20 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <FadeIn client:load direction="left">
@@ -131,7 +131,7 @@ const stats = [
               <img 
                 src="/images/queso_premium_v2.png" 
                 alt="Queso IntiChuri Premium"
-                class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                class="w-full h-auto object-cover transition-all duration-700"
               />
               <div class="absolute top-4 left-4">
                 <span class="inline-flex items-center gap-1.5 px-4 py-2 bg-ancestral-gold text-white text-xs font-bold uppercase tracking-wider shadow-lg">
@@ -154,16 +154,16 @@ const stats = [
                   <Star className="w-5 h-5 text-ancestral-gold fill-current" />
                 ))}
               </div>
-              <span class="text-slate-600 text-sm">(4.9/5 - 127 reseñas)</span>
+              <span class="text-stone-600 text-sm">(4.9/5 - 127 reseñas)</span>
             </div>
-            <p class="text-slate-600 text-lg leading-relaxed mb-6 font-serif">
+            <p class="text-stone-600 text-lg leading-relaxed mb-6 font-serif">
               Nuestro producto insignia elaborado con leche fresca de vacas criadas en pastizales 
               naturales. Siguiendo técnicas ancestrales, cada pieza es una obra maestra del sabor 
               auténtico.
             </p>
             <ul class="space-y-3 mb-8">
               {['Leche 100% fresca del día', 'Proceso artesanal tradicional', 'Sin conservantes artificiales', 'Maduración controlada'].map((item) => (
-                <li class="flex items-center gap-3 text-slate-600">
+                <li class="flex items-center gap-3 text-stone-600">
                   <div class="w-6 h-6 bg-ancestral-gold/10 flex items-center justify-center">
                     <Check className="w-4 h-4 text-ancestral-gold" />
                   </div>
@@ -235,7 +235,7 @@ const stats = [
   </section>
 
   <!-- Story Section -->
-  <section class="py-20 bg-paper border-b border-slate-200">
+  <section class="py-20 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <FadeIn client:load direction="left">
@@ -244,12 +244,12 @@ const stats = [
             <h2 class="text-4xl lg:text-5xl font-bold text-institutional-blue mb-6">
               Una Tradición de <span class="text-ancestral-gold">Generaciones</span>
             </h2>
-            <p class="text-slate-600 text-lg leading-relaxed mb-6 font-serif">
+            <p class="text-stone-600 text-lg leading-relaxed mb-6 font-serif">
               Desde hace más de 70 años, la familia Inti Churi ha dedicado su vida a perfeccionar 
               el arte de la elaboración de quesos artesanales. Ubicados en los hermosos paisajes 
               de Kasaychi, hemos mantenido vivas las técnicas ancestrales que nuestros abuelos nos enseñaron.
             </p>
-            <p class="text-slate-600 text-lg leading-relaxed mb-8 font-serif">
+            <p class="text-stone-600 text-lg leading-relaxed mb-8 font-serif">
               Cada día ordeñamos nuestras propias vacas, alimentadas con pastos naturales de las 
               montañas andinas, para crear productos que honran tanto la tradición como la calidad 
               que nuestros clientes merecen.
@@ -257,11 +257,11 @@ const stats = [
             <div class="grid grid-cols-2 gap-4">
               <div class="flex items-center gap-3">
                 <Clock className="w-6 h-6 text-ancestral-gold" />
-                <span class="text-slate-700 font-medium">70+ años de experiencia</span>
+                <span class="text-stone-700 font-medium">70+ años de experiencia</span>
               </div>
               <div class="flex items-center gap-3">
                 <Medal className="w-6 h-6 text-ancestral-gold" />
-                <span class="text-slate-700 font-medium">Reconocidos en la región</span>
+                <span class="text-stone-700 font-medium">Reconocidos en la región</span>
               </div>
             </div>
           </div>
@@ -274,7 +274,7 @@ const stats = [
               <img 
                 src="/images/queso_tradicion.jpg" 
                 alt="Tradición familiar en la elaboración de quesos"
-                class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                class="w-full h-auto object-cover transition-all duration-700"
               />
             </div>
           </div>

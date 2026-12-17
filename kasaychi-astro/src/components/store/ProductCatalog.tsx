@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+﻿import { useState, useMemo } from 'react';
 import {
   Search,
   SlidersHorizontal,
@@ -129,9 +129,9 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
   return (
     <div>
       {/* Barra de Filtros y Búsqueda */}
-      <div className="bg-white border border-slate-200 p-6 md:p-8 mb-12 shadow-xs">
+      <div className="bg-white border border-stone-200 p-6 md:p-8 mb-12 shadow-xs">
         {/* Pestañas de Categoría */}
-        <div className="flex flex-wrap gap-2 pb-6 mb-6 border-b border-slate-200">
+        <div className="flex flex-wrap gap-2 pb-6 mb-6 border-b border-stone-200">
           {PRODUCT_CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -142,7 +142,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                 className={`px-5 py-3 text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-2.5 cursor-pointer border ${
                   isActive
                     ? 'bg-institutional-blue text-white border-institutional-blue shadow-sm'
-                    : 'bg-paper text-slate-700 border-slate-200 hover:border-ancestral-gold hover:text-institutional-blue'
+                    : 'bg-paper text-stone-700 border-stone-200 hover:border-ancestral-gold hover:text-institutional-blue'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -150,7 +150,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                   className={`px-2 py-0.5 text-[10px] font-bold ${
                     isActive
                       ? 'bg-ancestral-gold text-white'
-                      : 'bg-white text-slate-500 border border-slate-200'
+                      : 'bg-white text-stone-500 border border-stone-200'
                   }`}
                 >
                   {categoryCounts[cat.id] ?? 0}
@@ -167,14 +167,14 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
             <label htmlFor="catalog-search" className="sr-only">
               Buscar productos
             </label>
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="catalog-search"
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar queso, mozzarella, yogurt, papa..."
-              className="w-full pl-11 pr-4 py-3 bg-paper border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-ancestral-gold transition-colors"
+              className="w-full pl-11 pr-4 py-3 bg-paper border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-ancestral-gold transition-colors"
             />
           </div>
 
@@ -185,7 +185,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
               aria-label="Filtrar por rango de precio"
               value={priceFilter}
               onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
-              className="w-full py-3 px-4 bg-paper border border-slate-200 text-xs font-bold uppercase tracking-wider text-institutional-blue focus:outline-none focus:border-ancestral-gold cursor-pointer"
+              className="w-full py-3 px-4 bg-paper border border-stone-200 text-xs font-bold uppercase tracking-wider text-institutional-blue focus:outline-none focus:border-ancestral-gold cursor-pointer"
             >
               <option value="all">Precio: Todos</option>
               <option value="under-5">Hasta $5.00 USD</option>
@@ -200,7 +200,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
               aria-label="Ordenar productos"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="w-full py-3 px-4 bg-paper border border-slate-200 text-xs font-bold uppercase tracking-wider text-institutional-blue focus:outline-none focus:border-ancestral-gold cursor-pointer"
+              className="w-full py-3 px-4 bg-paper border border-stone-200 text-xs font-bold uppercase tracking-wider text-institutional-blue focus:outline-none focus:border-ancestral-gold cursor-pointer"
             >
               <option value="featured">Ordenar: Destacados</option>
               <option value="price-asc">Precio: Menor a Mayor</option>
@@ -213,7 +213,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                 type="button"
                 onClick={resetFilters}
                 title="Limpiar filtros"
-                className="p-3 border border-slate-200 bg-paper text-slate-600 hover:text-institutional-blue hover:border-ancestral-gold transition-colors cursor-pointer flex-shrink-0"
+                className="p-3 border border-stone-200 bg-paper text-stone-600 hover:text-institutional-blue hover:border-ancestral-gold transition-colors cursor-pointer flex-shrink-0"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -222,7 +222,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
         </div>
 
         {/* Estado de resultados */}
-        <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="mt-4 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
           <span>
             Mostrando{' '}
             <strong className="text-institutional-blue">
@@ -239,11 +239,11 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
 
       {/* Grilla de Productos */}
       {filteredProducts.length === 0 ? (
-        <div className="bg-white border border-slate-200 p-12 text-center">
+        <div className="bg-white border border-stone-200 p-12 text-center">
           <p className="text-xl font-bold text-institutional-blue mb-2">
             No encontramos productos con esos filtros
           </p>
-          <p className="text-slate-600 font-serif mb-6">
+          <p className="text-stone-600 font-serif mb-6">
             Intenta buscar con otro término o restablece los filtros activos.
           </p>
           <button
@@ -267,10 +267,10 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
             return (
               <article
                 key={product.id}
-                className="bg-white border border-slate-200 hover:border-ancestral-gold/60 transition-all duration-300 flex flex-col group shadow-xs hover:shadow-xl"
+                className="bg-white border border-stone-200 hover:border-ancestral-gold/60 transition-all duration-300 flex flex-col group shadow-xs hover:shadow-xl"
               >
                 {/* Imagen y Badges */}
-                <div className="relative aspect-[16/11] bg-slate-100 overflow-hidden">
+                <div className="relative aspect-[16/11] bg-stone-100 overflow-hidden">
                   <a href={`/tienda/${product.slug}/`} className="block w-full h-full">
                     <img
                       src={product.images[0]}
@@ -289,12 +289,12 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                       </span>
                     ))}
                   </div>
-                  <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 border border-slate-200 flex items-center gap-1">
+                  <div className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 border border-stone-200 flex items-center gap-1">
                     <Star className="w-3.5 h-3.5 text-ancestral-gold fill-current" />
                     <span className="text-xs font-bold text-institutional-blue">
                       {product.rating.toFixed(1)}
                     </span>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-[10px] text-stone-500">
                       ({product.reviewsCount})
                     </span>
                   </div>
@@ -324,13 +324,13 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                     </h3>
                   </a>
 
-                  <p className="text-sm text-slate-600 font-serif mb-5 line-clamp-2 flex-grow">
+                  <p className="text-sm text-stone-600 font-serif mb-5 line-clamp-2 flex-grow">
                     {product.shortDescription}
                   </p>
 
                   {/* Selector Rápido de Presentación / Variante */}
                   <div className="mb-5">
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+                    <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-2">
                       Presentación:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -343,10 +343,10 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                             onClick={() =>
                               handleSelectVariant(product.id, variant.id)
                             }
-                            className={`px-2.5 py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
+                            className={`px-3 py-1.5 text-[11px] font-semibold border transition-colors cursor-pointer ${
                               isSelected
                                 ? 'bg-institutional-blue text-white border-institutional-blue'
-                                : 'bg-paper text-slate-700 border-slate-200 hover:border-ancestral-gold'
+                                : 'bg-paper text-stone-700 border-stone-200 hover:border-ancestral-gold'
                             }`}
                           >
                             {variant.label}
@@ -357,22 +357,22 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                   </div>
 
                   {/* Precio y Acciones */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4 mt-auto">
+                  <div className="pt-4 border-t border-stone-100 flex items-center justify-between gap-4 mt-auto">
                     <div>
-                      <span className="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                      <span className="block text-[10px] uppercase tracking-wider text-stone-400 font-bold">
                         Precio
                       </span>
                       <span className="text-2xl font-bold text-institutional-blue">
                         ${activeVariant.price.toFixed(2)}
                       </span>
-                      <span className="text-xs text-slate-500 ml-1">USD</span>
+                      <span className="text-xs text-stone-500 ml-1">USD</span>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <a
                         href={`/tienda/${product.slug}/`}
                         title="Ver ficha completa del producto"
-                        className="p-3 border border-slate-200 text-institutional-blue hover:border-ancestral-gold hover:text-ancestral-gold transition-colors"
+                        className="p-3 border border-stone-200 text-institutional-blue hover:border-ancestral-gold hover:text-ancestral-gold transition-colors"
                       >
                         <Eye className="w-4 h-4" />
                       </a>

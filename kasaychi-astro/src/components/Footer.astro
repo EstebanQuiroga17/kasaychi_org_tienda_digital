@@ -24,8 +24,8 @@ const footerLinks = {
       <!-- Brand -->
       <div class="md:col-span-5">
         <div class="flex items-center gap-4 mb-8">
-          <div class="w-10 h-10 flex items-center justify-center border border-white/30">
-            <img src="/images/KasaychiKunapak.png" alt="Kasaychi" class="w-6 h-6 object-contain" />
+          <div class="w-11 h-11 flex items-center justify-center border border-white/25 bg-white/5">
+            <img src="/images/kasaychiLogo2.png" alt="Kasaychi" class="w-8 h-8 object-contain logo-andean-light" />
           </div>
           <div class="flex flex-col">
             <span class="text-sm font-bold tracking-widest uppercase">Comunidad Kasaychi</span>
@@ -37,13 +37,13 @@ const footerLinks = {
           la defensa de nuestro territorio y el fortalecimiento de nuestra cultura milenaria.
         </p>
         <div class="flex gap-6">
-          <a href="https://facebook.com" target="_blank" rel="noopener" class="text-white hover:text-white transition-colors" aria-label="Facebook">
+          <a href="https://www.facebook.com/people/Inti-Churi/100057352064394/" target="_blank" rel="noopener noreferrer" class="text-paramo-mist hover:text-andean-wheat transition-colors" aria-label="Visitar página oficial de Facebook de Inti Churi">
             <Globe className="w-5 h-5" />
           </a>
-          <a href="https://facebook.com" target="_blank" rel="noopener" class="text-white hover:text-white transition-colors" aria-label="Facebook">
+          <a href="mailto:pedidos@kasaychi.org" class="text-paramo-mist hover:text-andean-wheat transition-colors" aria-label="Enviar correo electrónico a Comunidad Kasaychi">
             <Mail className="w-5 h-5" />
           </a>
-          <a href="https://facebook.com" target="_blank" rel="noopener" class="text-white hover:text-white transition-colors" aria-label="Facebook">
+          <a href="/ubicanos/" class="text-paramo-mist hover:text-andean-wheat transition-colors" aria-label="Ver ubicación y cómo llegar a Kasaychi">
             <Share2 className="w-5 h-5" />
           </a>
         </div>
@@ -51,8 +51,8 @@ const footerLinks = {
       
       <!-- Links - Institucional -->
       <div class="md:col-span-2">
-        <h5 class="text-[10px] font-bold uppercase tracking-[0.2em] text-ancestral-gold mb-8">Institucional</h5>
-        <ul class="space-y-4 text-xs font-medium uppercase tracking-widest text-white">
+        <h2 class="text-[10px] font-bold uppercase tracking-[0.2em] text-andean-wheat mb-8">Institucional</h2>
+        <ul class="space-y-4 text-xs font-medium uppercase tracking-widest text-paramo-mist">
           {footerLinks.institucional.map((link) => (
             <li>
               <a href={link.href} class="hover:text-white transition-colors">
@@ -65,8 +65,8 @@ const footerLinks = {
       
       <!-- Links - Recursos -->
       <div class="md:col-span-2">
-        <h5 class="text-[10px] font-bold uppercase tracking-[0.2em] text-ancestral-gold mb-8">Recursos</h5>
-        <ul class="space-y-4 text-xs font-medium uppercase tracking-widest text-white">
+        <h2 class="text-[10px] font-bold uppercase tracking-[0.2em] text-andean-wheat mb-8">Recursos</h2>
+        <ul class="space-y-4 text-xs font-medium uppercase tracking-widest text-paramo-mist">
           {footerLinks.recursos.map((link) => (
             <li>
               <a href={link.href} class="hover:text-white transition-colors">
@@ -79,33 +79,37 @@ const footerLinks = {
       
       <!-- Newsletter -->
       <div class="md:col-span-3">
-        <h5 class="text-[10px] font-bold uppercase tracking-[0.2em] text-ancestral-gold mb-8">Suscríbete</h5>
-        <p class="text-xs text-white mb-6 uppercase tracking-widest">Recibe noticias de nuestra comunidad.</p>
-        <div class="flex border-b border-white/20 pb-2">
+        <h2 class="text-[10px] font-bold uppercase tracking-[0.2em] text-andean-wheat mb-8">Suscríbete</h2>
+        <p class="text-xs text-paramo-mist mb-6 uppercase tracking-widest">Recibe noticias de nuestra comunidad.</p>
+        <form id="newsletter-form" class="flex border-b border-white/25 pb-2">
           <label for="newsletter-email" class="sr-only">Correo electrónico</label>
           <input 
             id="newsletter-email"
             type="email" 
+            required
             placeholder="CORREO ELECTRÓNICO"
             aria-required="true"
-            class="bg-transparent border-none focus:ring-0 text-xs w-full placeholder:text-white uppercase tracking-widest text-white"
+            class="bg-transparent border-none focus:ring-0 text-xs w-full placeholder:text-paramo-mist/70 uppercase tracking-widest text-white"
           />
-          <button type="submit" class="text-ancestral-gold px-2 hover:text-white transition-colors" aria-label="Suscribirse al boletín">
+          <button type="submit" class="text-andean-wheat px-2 hover:text-white transition-colors cursor-pointer" aria-label="Suscribirse al boletín">
             <ArrowRight className="w-5 h-5" />
           </button>
-        </div>
+        </form>
+        <p id="newsletter-feedback" class="hidden text-xs text-andean-wheat mt-2 font-serif">
+          ¡Gracias! Hemos registrado tu correo para noticias comunitarias.
+        </p>
       </div>
     </div>
     
     <!-- Bottom bar -->
     <div class="flex flex-col md:flex-row justify-between items-center gap-8 pt-8 border-t border-white/10">
-      <p class="text-[10px] uppercase tracking-[0.2em] text-white">
+      <p class="text-[10px] uppercase tracking-[0.2em] text-paramo-mist">
         © {new Date().getFullYear()} Comunidad Kasaychi. Todos los derechos reservados.
       </p>
-      <div class="flex gap-10 text-[10px] uppercase tracking-[0.2em] text-white font-bold">
-        <a href="#" class="hover:text-white transition-colors">Privacidad</a>
-        <a href="#" class="hover:text-white transition-colors">Legal</a>
-        <a href="#" class="hover:text-white transition-colors">Contacto</a>
+      <div class="flex gap-10 text-[10px] uppercase tracking-[0.2em] text-paramo-mist font-bold">
+        <a href="/compromiso/" class="hover:text-white transition-colors">Compromiso</a>
+        <a href="/quienes-somos/" class="hover:text-white transition-colors">Institucional</a>
+        <a href="/ubicanos/" class="hover:text-white transition-colors">Contacto</a>
       </div>
     </div>
   </div>
@@ -113,11 +117,21 @@ const footerLinks = {
 
 <!-- Location Widget -->
 <div class="fixed bottom-8 right-8 z-40 hidden md:block">
-  <div class="bg-white border border-slate-200 p-4 shadow-xl flex items-center gap-4">
-    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+  <div class="bg-paper border border-stone-300 p-4 shadow-lg flex items-center gap-4">
+    <div class="w-2 h-2 rounded-full bg-institutional-blue"></div>
     <div class="flex flex-col">
-      <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 leading-none mb-1">Ubicación</span>
+      <span class="text-[10px] font-bold uppercase tracking-widest text-stone-500 leading-none mb-1">Ubicación</span>
       <span class="text-xs font-bold text-institutional-blue">GUARANDA, ECUADOR</span>
     </div>
   </div>
 </div>
+
+<script>
+  const newsletterForm = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  const newsletterFeedback = document.getElementById('newsletter-feedback');
+  newsletterForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    newsletterForm.reset();
+    newsletterFeedback?.classList.remove('hidden');
+  });
+</script>

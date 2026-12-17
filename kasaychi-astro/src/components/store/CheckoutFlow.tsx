@@ -217,7 +217,7 @@ export default function CheckoutFlow() {
 
   if (!isHydrated) {
     return (
-      <div className="bg-white border border-slate-200 p-12 text-center">
+      <div className="bg-white border border-stone-200 p-12 text-center">
         <p className="text-sm font-bold uppercase tracking-widest text-institutional-blue">
           Cargando información del pedido...
         </p>
@@ -230,11 +230,11 @@ export default function CheckoutFlow() {
   // ============================================================================
   if (completedOrder) {
     return (
-      <div className="max-w-4xl mx-auto bg-white border border-slate-200 shadow-xl overflow-hidden">
-        <div className="wiphala-border w-full" />
+      <div className="max-w-4xl mx-auto bg-white border border-stone-200 shadow-xl overflow-hidden">
+        <div className="h-1.5 w-full bg-ancestral-gold" />
 
         <div className="p-8 md:p-12">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-stone-200">
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 bg-emerald-600 text-white flex items-center justify-center flex-shrink-0">
                 <CheckCircle2 className="w-8 h-8" />
@@ -246,7 +246,7 @@ export default function CheckoutFlow() {
                 <h2 className="text-3xl font-bold text-institutional-blue">
                   Orden #{completedOrder.id}
                 </h2>
-                <p className="text-sm text-slate-500 font-serif mt-1">
+                <p className="text-sm text-stone-500 font-serif mt-1">
                   Fecha:{' '}
                   {new Date(completedOrder.createdAt).toLocaleString('es-EC')}
                 </p>
@@ -271,7 +271,7 @@ export default function CheckoutFlow() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-institutional-blue mb-2">
               ¿Qué sucede ahora con tu pedido?
             </h3>
-            <p className="text-sm text-slate-600 font-serif leading-relaxed">
+            <p className="text-sm text-stone-600 font-serif leading-relaxed">
               Hemos recibido tus datos y tu comprobante de transferencia bancaria (
               <strong>Ref. #{completedOrder.payment.referenceNumber}</strong>). El
               administrador de la <strong>Comunidad Kasaychi</strong> verificará la
@@ -283,30 +283,30 @@ export default function CheckoutFlow() {
 
           {/* Resumen de Datos del Cliente y Pago */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div className="border border-slate-200 p-6">
+            <div className="border border-stone-200 p-6">
               <h4 className="text-xs font-bold uppercase tracking-widest text-ancestral-gold mb-4">
                 Datos de Entrega
               </h4>
               <dl className="space-y-2 text-sm">
                 <div>
-                  <dt className="text-xs text-slate-400 uppercase">Cliente:</dt>
+                  <dt className="text-xs text-stone-400 uppercase">Cliente:</dt>
                   <dd className="font-bold text-institutional-blue">
                     {completedOrder.customer.fullName} (CI/RUC:{' '}
                     {completedOrder.customer.identification})
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-400 uppercase">Contacto:</dt>
-                  <dd className="text-slate-700">
+                  <dt className="text-xs text-stone-400 uppercase">Contacto:</dt>
+                  <dd className="text-stone-700">
                     {completedOrder.customer.phone} ·{' '}
                     {completedOrder.customer.email}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-400 uppercase">
+                  <dt className="text-xs text-stone-400 uppercase">
                     Modalidad / Dirección:
                   </dt>
-                  <dd className="text-slate-700">
+                  <dd className="text-stone-700">
                     {completedOrder.customer.deliveryMethod ===
                     'pickup_community'
                       ? 'Retiro directo en Comunidad Kasaychi (Guaranda)'
@@ -316,13 +316,13 @@ export default function CheckoutFlow() {
               </dl>
             </div>
 
-            <div className="border border-slate-200 p-6">
+            <div className="border border-stone-200 p-6">
               <h4 className="text-xs font-bold uppercase tracking-widest text-ancestral-gold mb-4">
                 Comprobante de Transferencia Recibido
               </h4>
               <dl className="space-y-2 text-sm">
                 <div>
-                  <dt className="text-xs text-slate-400 uppercase">
+                  <dt className="text-xs text-stone-400 uppercase">
                     Cuenta Destino:
                   </dt>
                   <dd className="font-bold text-institutional-blue">
@@ -330,16 +330,16 @@ export default function CheckoutFlow() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-400 uppercase">
+                  <dt className="text-xs text-stone-400 uppercase">
                     Nro. de Comprobante / Fecha:
                   </dt>
-                  <dd className="text-slate-700">
+                  <dd className="text-stone-700">
                     #{completedOrder.payment.referenceNumber} (
                     {completedOrder.payment.transferDate})
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-400 uppercase">
+                  <dt className="text-xs text-stone-400 uppercase">
                     Archivo Adjunto:
                   </dt>
                   <dd className="text-emerald-700 font-semibold truncate">
@@ -351,13 +351,13 @@ export default function CheckoutFlow() {
           </div>
 
           {/* Detalle de Productos Comprados */}
-          <div className="border border-slate-200 mb-8">
-            <div className="bg-paper px-6 py-3 border-b border-slate-200">
+          <div className="border border-stone-200 mb-8">
+            <div className="bg-paper px-6 py-3 border-b border-stone-200">
               <h4 className="text-xs font-bold uppercase tracking-widest text-institutional-blue">
                 Detalle de Productos
               </h4>
             </div>
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-stone-200">
               {completedOrder.items.map((item) => (
                 <div
                   key={`${item.productId}-${item.variantId}`}
@@ -367,7 +367,7 @@ export default function CheckoutFlow() {
                     <p className="font-bold text-institutional-blue text-sm">
                       {item.productName}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-stone-500">
                       Presentación: {item.variantLabel} · Cantidad:{' '}
                       {item.quantity} x ${item.unitPrice.toFixed(2)}
                     </p>
@@ -378,8 +378,8 @@ export default function CheckoutFlow() {
                 </div>
               ))}
             </div>
-            <div className="bg-paper px-6 py-4 border-t border-slate-200 space-y-1 text-right">
-              <p className="text-xs text-slate-500">
+            <div className="bg-paper px-6 py-4 border-t border-stone-200 space-y-1 text-right">
+              <p className="text-xs text-stone-500">
                 Subtotal: ${completedOrder.totals.subtotal.toFixed(2)} USD |
                 Envío: ${completedOrder.totals.shipping.toFixed(2)} USD
               </p>
@@ -405,7 +405,7 @@ export default function CheckoutFlow() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="border border-slate-300 bg-white text-institutional-blue px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] hover:border-ancestral-gold transition-colors inline-flex items-center gap-2 cursor-pointer"
+              className="border border-stone-300 bg-white text-institutional-blue px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] hover:border-ancestral-gold transition-colors inline-flex items-center gap-2 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               Imprimir Comprobante de Orden
@@ -421,14 +421,14 @@ export default function CheckoutFlow() {
   // ============================================================================
   if (items.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto bg-white border border-slate-200 p-12 text-center shadow-xs">
+      <div className="max-w-2xl mx-auto bg-white border border-stone-200 p-12 text-center shadow-xs">
         <div className="w-16 h-16 bg-paper border border-ancestral-gold/40 flex items-center justify-center mx-auto mb-6">
           <ShoppingBag className="w-8 h-8 text-ancestral-gold" />
         </div>
         <h2 className="text-2xl font-bold text-institutional-blue mb-3">
           No tienes productos en tu carrito
         </h2>
-        <p className="text-slate-600 font-serif mb-8">
+        <p className="text-stone-600 font-serif mb-8">
           Agrega quesos artesanales Inti Churi o productos de nuestra comunidad antes de pasar por caja.
         </p>
         <a
@@ -462,8 +462,8 @@ export default function CheckoutFlow() {
         )}
 
         {/* PASO 1: DATOS DEL COMPRADOR Y ENTREGA */}
-        <section className="bg-white border border-slate-200 p-6 md:p-8 shadow-xs">
-          <div className="flex items-center gap-3 pb-4 mb-6 border-b border-slate-200">
+        <section className="bg-white border border-stone-200 p-6 md:p-8 shadow-xs">
+          <div className="flex items-center gap-3 pb-4 mb-6 border-b border-stone-200">
             <span className="w-8 h-8 bg-institutional-blue text-ancestral-gold font-bold text-sm flex items-center justify-center">
               1
             </span>
@@ -471,7 +471,7 @@ export default function CheckoutFlow() {
               <h2 className="text-lg font-bold text-institutional-blue uppercase tracking-wider">
                 Datos del Cliente y Entrega
               </h2>
-              <p className="text-xs text-slate-500 font-serif">
+              <p className="text-xs text-stone-500 font-serif">
                 Información para el despacho y registro de tu pedido comunitario
               </p>
             </div>
@@ -494,7 +494,7 @@ export default function CheckoutFlow() {
                   handleCustomerField('fullName', e.target.value)
                 }
                 placeholder="Ej. María Fernanda Quispe"
-                className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
               />
             </div>
 
@@ -515,7 +515,7 @@ export default function CheckoutFlow() {
                   handleCustomerField('identification', e.target.value)
                 }
                 placeholder="Ej. 0201948271"
-                className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
               />
             </div>
 
@@ -533,7 +533,7 @@ export default function CheckoutFlow() {
                 value={customer.phone}
                 onChange={(e) => handleCustomerField('phone', e.target.value)}
                 placeholder="Ej. 0991234567"
-                className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
               />
             </div>
 
@@ -551,7 +551,7 @@ export default function CheckoutFlow() {
                 value={customer.email}
                 onChange={(e) => handleCustomerField('email', e.target.value)}
                 placeholder="ejemplo@correo.com"
-                className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
               />
             </div>
 
@@ -569,7 +569,7 @@ export default function CheckoutFlow() {
                   className={`p-4 border text-left transition-all cursor-pointer ${
                     customer.deliveryMethod === 'shipping'
                       ? 'border-institutional-blue bg-institutional-blue text-white'
-                      : 'border-slate-200 bg-paper text-slate-700 hover:border-ancestral-gold'
+                      : 'border-stone-200 bg-paper text-stone-700 hover:border-ancestral-gold'
                   }`}
                 >
                   <span className="block text-xs font-bold uppercase tracking-wider">
@@ -579,7 +579,7 @@ export default function CheckoutFlow() {
                     className={`text-xs font-serif ${
                       customer.deliveryMethod === 'shipping'
                         ? 'text-ancestral-gold'
-                        : 'text-slate-500'
+                        : 'text-stone-500'
                     }`}
                   >
                     Gratis desde $25 USD ($3.50 tarifa estándar)
@@ -594,7 +594,7 @@ export default function CheckoutFlow() {
                   className={`p-4 border text-left transition-all cursor-pointer ${
                     customer.deliveryMethod === 'pickup_community'
                       ? 'border-institutional-blue bg-institutional-blue text-white'
-                      : 'border-slate-200 bg-paper text-slate-700 hover:border-ancestral-gold'
+                      : 'border-stone-200 bg-paper text-stone-700 hover:border-ancestral-gold'
                   }`}
                 >
                   <span className="block text-xs font-bold uppercase tracking-wider">
@@ -604,7 +604,7 @@ export default function CheckoutFlow() {
                     className={`text-xs font-serif ${
                       customer.deliveryMethod === 'pickup_community'
                         ? 'text-ancestral-gold'
-                        : 'text-slate-500'
+                        : 'text-stone-500'
                     }`}
                   >
                     Sin costo ($0.00) · Km 19 Vía Riobamba
@@ -628,7 +628,7 @@ export default function CheckoutFlow() {
                     onChange={(e) =>
                       handleCustomerField('province', e.target.value)
                     }
-                    className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                    className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
                   >
                     {ECUADOR_PROVINCES.map((prov) => (
                       <option key={prov} value={prov}>
@@ -654,7 +654,7 @@ export default function CheckoutFlow() {
                       handleCustomerField('city', e.target.value)
                     }
                     placeholder="Ej. Guaranda, Quito, Riobamba, Ambato..."
-                    className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                    className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
                   />
                 </div>
 
@@ -674,7 +674,7 @@ export default function CheckoutFlow() {
                       handleCustomerField('address', e.target.value)
                     }
                     placeholder="Calle principal, número de casa, intersección y referencia"
-                    className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                    className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
                   />
                 </div>
               </>
@@ -693,15 +693,15 @@ export default function CheckoutFlow() {
                 value={customer.notes}
                 onChange={(e) => handleCustomerField('notes', e.target.value)}
                 placeholder="Horario preferido de recepción o indicaciones especiales..."
-                className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
               />
             </div>
           </div>
         </section>
 
         {/* PASO 2: PAGO POR TRANSFERENCIA BANCARIA Y SUBIDA DE COMPROBANTE */}
-        <section className="bg-white border border-slate-200 p-6 md:p-8 shadow-xs">
-          <div className="flex items-center gap-3 pb-4 mb-6 border-b border-slate-200">
+        <section className="bg-white border border-stone-200 p-6 md:p-8 shadow-xs">
+          <div className="flex items-center gap-3 pb-4 mb-6 border-b border-stone-200">
             <span className="w-8 h-8 bg-institutional-blue text-ancestral-gold font-bold text-sm flex items-center justify-center">
               2
             </span>
@@ -709,7 +709,7 @@ export default function CheckoutFlow() {
               <h2 className="text-lg font-bold text-institutional-blue uppercase tracking-wider">
                 Transferencia Bancaria y Comprobante
               </h2>
-              <p className="text-xs text-slate-500 font-serif">
+              <p className="text-xs text-stone-500 font-serif">
                 Realiza la transferencia por{' '}
                 <strong className="text-institutional-blue">
                   ${totals.total.toFixed(2)} USD
@@ -734,7 +734,7 @@ export default function CheckoutFlow() {
                     className={`p-4 border transition-all cursor-pointer ${
                       isSelected
                         ? 'border-ancestral-gold bg-paper shadow-sm'
-                        : 'border-slate-200 bg-white hover:border-slate-300'
+                        : 'border-stone-200 bg-white hover:border-stone-300'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
@@ -750,10 +750,10 @@ export default function CheckoutFlow() {
                         className="accent-institutional-blue"
                       />
                     </div>
-                    <p className="text-xs text-slate-500 mb-1">
+                    <p className="text-xs text-stone-500 mb-1">
                       {account.accountType}
                     </p>
-                    <div className="flex items-center justify-between bg-white border border-slate-200 px-3 py-1.5 my-2">
+                    <div className="flex items-center justify-between bg-white border border-stone-200 px-3 py-1.5 my-2">
                       <span className="font-mono text-sm font-bold text-institutional-blue">
                         {account.accountNumber}
                       </span>
@@ -778,10 +778,10 @@ export default function CheckoutFlow() {
                         )}
                       </button>
                     </div>
-                    <p className="text-[11px] text-slate-600">
+                    <p className="text-[11px] text-stone-600">
                       <strong>Beneficiario:</strong> {account.beneficiaryName}
                     </p>
-                    <p className="text-[11px] text-slate-600">
+                    <p className="text-[11px] text-stone-600">
                       <strong>RUC:</strong> {account.beneficiaryId}
                     </p>
                   </div>
@@ -806,7 +806,7 @@ export default function CheckoutFlow() {
                 value={referenceNumber}
                 onChange={(e) => setReferenceNumber(e.target.value)}
                 placeholder="Ej. 84920144"
-                className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
               />
             </div>
 
@@ -823,7 +823,7 @@ export default function CheckoutFlow() {
                 required
                 value={transferDate}
                 onChange={(e) => setTransferDate(e.target.value)}
-                className="w-full px-4 py-3 bg-paper border border-slate-200 text-sm focus:outline-none focus:border-ancestral-gold"
+                className="w-full px-4 py-3 bg-paper border border-stone-200 text-sm focus:outline-none focus:border-ancestral-gold"
               />
             </div>
           </div>
@@ -839,13 +839,13 @@ export default function CheckoutFlow() {
                 htmlFor="receipt-upload"
                 className="border-2 border-dashed border-ancestral-gold/60 hover:border-institutional-blue bg-paper p-8 text-center flex flex-col items-center justify-center cursor-pointer transition-colors"
               >
-                <div className="w-14 h-14 bg-white border border-slate-200 flex items-center justify-center mb-4">
+                <div className="w-14 h-14 bg-white border border-stone-200 flex items-center justify-center mb-4">
                   <Upload className="w-6 h-6 text-ancestral-gold" />
                 </div>
                 <span className="text-sm font-bold text-institutional-blue mb-1">
                   Haz clic aquí para seleccionar la foto o PDF del comprobante
                 </span>
-                <span className="text-xs text-slate-500 font-serif">
+                <span className="text-xs text-stone-500 font-serif">
                   Formatos aceptados: JPG, PNG, WEBP o PDF (Máx. 5 MB)
                 </span>
                 <input
@@ -871,7 +871,7 @@ export default function CheckoutFlow() {
                       <p className="text-sm font-bold text-institutional-blue truncate">
                         {receiptFile.name}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-stone-500">
                         {(receiptFile.size / 1024).toFixed(1)} KB
                       </p>
                     </div>
@@ -889,13 +889,13 @@ export default function CheckoutFlow() {
 
                 {receiptPreviewUrl && (
                   <div className="mt-4 pt-4 border-t border-emerald-200">
-                    <span className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">
+                    <span className="block text-[10px] font-bold uppercase tracking-widest text-stone-500 mb-2">
                       Vista Previa del Comprobante:
                     </span>
                     <img
                       src={receiptPreviewUrl}
                       alt="Vista previa del comprobante bancario"
-                      className="max-h-64 w-auto border border-slate-200 shadow-sm bg-white p-1"
+                      className="max-h-64 w-auto border border-stone-200 shadow-sm bg-white p-1"
                     />
                   </div>
                 )}
@@ -906,8 +906,8 @@ export default function CheckoutFlow() {
       </div>
 
       {/* Columna Derecha (5 cols): Resumen del Pedido */}
-      <aside className="lg:col-span-5 bg-white border border-slate-200 p-6 md:p-8 shadow-sm lg:sticky lg:top-28">
-        <div className="pb-4 mb-6 border-b border-slate-200 flex items-center justify-between">
+      <aside className="lg:col-span-5 bg-white border border-stone-200 p-6 md:p-8 shadow-sm lg:sticky lg:top-28">
+        <div className="pb-4 mb-6 border-b border-stone-200 flex items-center justify-between">
           <h3 className="text-lg font-bold text-institutional-blue uppercase tracking-wider">
             Resumen del Pedido
           </h3>
@@ -920,7 +920,7 @@ export default function CheckoutFlow() {
         </div>
 
         {/* Lista de ítems */}
-        <div className="space-y-4 max-h-80 overflow-y-auto pr-1 mb-6 divide-y divide-slate-100">
+        <div className="space-y-4 max-h-80 overflow-y-auto pr-1 mb-6 divide-y divide-stone-100">
           {items.map((item) => (
             <div
               key={item.cartItemId}
@@ -929,7 +929,7 @@ export default function CheckoutFlow() {
               <img
                 src={item.image}
                 alt={item.name}
-                className="w-14 h-14 object-cover border border-slate-200 flex-shrink-0"
+                className="w-14 h-14 object-cover border border-stone-200 flex-shrink-0"
               />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold text-institutional-blue truncate">
@@ -938,18 +938,19 @@ export default function CheckoutFlow() {
                 <p className="text-xs text-ancestral-gold font-semibold">
                   {item.variantLabel}
                 </p>
-                <div className="flex items-center gap-2 mt-2">
-                  <div className="inline-flex items-center border border-slate-200 bg-paper">
+                <div className="flex items-center gap-3 mt-2">
+                  <div className="inline-flex items-center border border-stone-200 bg-paper">
                     <button
                       type="button"
                       onClick={() =>
                         updateQuantity(item.cartItemId, item.quantity - 1)
                       }
-                      className="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-200 cursor-pointer"
+                      aria-label="Disminuir cantidad"
+                      className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-200 cursor-pointer"
                     >
-                      <Minus className="w-3 h-3" />
+                      <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="w-6 text-center text-xs font-bold text-institutional-blue">
+                    <span className="w-8 text-center text-xs font-bold text-institutional-blue">
                       {item.quantity}
                     </span>
                     <button
@@ -957,18 +958,20 @@ export default function CheckoutFlow() {
                       onClick={() =>
                         updateQuantity(item.cartItemId, item.quantity + 1)
                       }
-                      className="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-200 cursor-pointer"
+                      aria-label="Aumentar cantidad"
+                      className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-200 cursor-pointer"
                     >
-                      <Plus className="w-3 h-3" />
+                      <Plus className="w-3.5 h-3.5" />
                     </button>
                   </div>
                   <button
                     type="button"
                     onClick={() => removeItem(item.cartItemId)}
-                    className="text-slate-400 hover:text-red-600 p-1 cursor-pointer"
+                    aria-label={`Eliminar ${item.name}`}
+                    className="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-red-600 cursor-pointer"
                     title="Eliminar producto"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -982,12 +985,12 @@ export default function CheckoutFlow() {
         </div>
 
         {/* Desglose de Totales */}
-        <div className="space-y-3 pt-4 border-t border-slate-200 text-sm">
-          <div className="flex justify-between text-slate-600">
+        <div className="space-y-3 pt-4 border-t border-stone-200 text-sm">
+          <div className="flex justify-between text-stone-600">
             <span>Subtotal productos</span>
             <span className="font-semibold">${totals.subtotal.toFixed(2)} USD</span>
           </div>
-          <div className="flex justify-between text-slate-600">
+          <div className="flex justify-between text-stone-600">
             <span>
               {customer.deliveryMethod === 'pickup_community'
                 ? 'Retiro en Comunidad Kasaychi'
@@ -999,7 +1002,7 @@ export default function CheckoutFlow() {
                 : `$${totals.shipping.toFixed(2)} USD`}
             </span>
           </div>
-          <div className="flex justify-between text-lg font-bold text-institutional-blue pt-3 border-t border-slate-200">
+          <div className="flex justify-between text-lg font-bold text-institutional-blue pt-3 border-t border-stone-200">
             <span>Total a Transferir</span>
             <span className="text-2xl text-ancestral-gold">
               ${totals.total.toFixed(2)} USD
@@ -1023,7 +1026,7 @@ export default function CheckoutFlow() {
           )}
         </button>
 
-        <p className="text-[11px] text-slate-500 font-serif mt-4 text-center leading-relaxed">
+        <p className="text-[11px] text-stone-500 font-serif mt-4 text-center leading-relaxed">
           Al confirmar, tu orden quedará registrada con estado{' '}
           <strong>Pendiente de Verificación</strong> para ser validada por la administración de la Comunidad Kasaychi.
         </p>

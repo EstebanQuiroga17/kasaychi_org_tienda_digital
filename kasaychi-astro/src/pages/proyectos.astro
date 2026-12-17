@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import FadeIn from '../components/ui/FadeIn.tsx';
 import StaggerContainer, { StaggerItem } from '../components/ui/StaggerContainer.tsx';
@@ -72,7 +72,7 @@ const upcoming = [
   </section>
 
   <!-- Active Projects -->
-  <section class="py-20 bg-paper border-b border-slate-200">
+  <section class="py-20 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <FadeIn client:load>
@@ -86,7 +86,7 @@ const upcoming = [
       <StaggerContainer client:load className="grid md:grid-cols-2 gap-8">
         {projects.map((project) => (
           <StaggerItem client:load>
-            <div class="bg-white border border-slate-200 overflow-hidden hover:border-ancestral-gold/50 transition-all duration-300 group">
+            <div class="bg-white border border-stone-200 overflow-hidden hover:border-ancestral-gold/50 transition-all duration-300 group">
               <div class="bg-institutional-blue p-6">
                 <div class="flex items-start justify-between">
                   <div class="w-14 h-14 bg-white/10 flex items-center justify-center">
@@ -103,12 +103,12 @@ const upcoming = [
                 </div>
               </div>
               <div class="p-6">
-                <div class="flex items-center gap-2 text-slate-500 text-sm mb-2 uppercase tracking-wider">
+                <div class="flex items-center gap-2 text-stone-500 text-sm mb-2 uppercase tracking-wider">
                   <Clock className="w-4 h-4" />
                   <span>{project.year}</span>
                 </div>
                 <h3 class="text-xl font-bold text-institutional-blue mb-3">{project.title}</h3>
-                <p class="text-slate-600 leading-relaxed font-serif">{project.description}</p>
+                <p class="text-stone-600 leading-relaxed font-serif">{project.description}</p>
               </div>
             </div>
           </StaggerItem>
@@ -128,7 +128,7 @@ const upcoming = [
               <img 
                 src="/images/AulasEscuela.jpg" 
                 alt="Proyecto de Vinculación ESPE"
-                class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                class="w-full h-auto object-cover transition-all duration-700"
               />
             </div>
           </div>
@@ -143,13 +143,13 @@ const upcoming = [
             <h2 class="text-4xl lg:text-5xl font-bold text-institutional-blue mb-6">
               Vinculación con la <span class="text-ancestral-gold">Universidad ESPE</span>
             </h2>
-            <p class="text-slate-600 text-lg leading-relaxed mb-6 font-serif">
+            <p class="text-stone-600 text-lg leading-relaxed mb-6 font-serif">
               Un proyecto ambicioso que busca cerrar la brecha digital en nuestra comunidad mediante 
               la implementación de herramientas tecnológicas y la capacitación de nuestros habitantes.
             </p>
             <ul class="space-y-3 mb-8">
               {['Creación de sitio web institucional', 'Desarrollo de aplicación móvil', 'Capacitación en alfabetización digital', 'Fortalecimiento de la comercialización'].map((item) => (
-                <li class="flex items-center gap-3 text-slate-600">
+                <li class="flex items-center gap-3 text-stone-600">
                   <CheckCircle2 className="w-5 h-5 text-ancestral-gold flex-shrink-0" />
                   {item}
                 </li>
@@ -207,7 +207,7 @@ const upcoming = [
               <img 
                 src="/images/childsEscuela.jpg" 
                 alt="Futuro de la comunidad"
-                class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                class="w-full h-auto object-cover transition-all duration-700"
               />
             </div>
           </div>

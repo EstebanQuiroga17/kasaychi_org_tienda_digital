@@ -58,7 +58,7 @@ export default function CartDrawer() {
         type="button"
         onClick={openDrawer}
         aria-label={`Abrir carrito de compras (${itemCount} productos)`}
-        className="relative inline-flex items-center gap-2.5 px-3.5 py-2 border border-slate-200 bg-paper hover:border-ancestral-gold text-institutional-blue transition-all cursor-pointer group"
+        className="relative inline-flex items-center gap-2.5 px-3.5 py-2 border border-stone-200 bg-paper hover:border-ancestral-gold text-institutional-blue transition-all cursor-pointer group"
       >
         <ShoppingBag className="w-4 h-4 text-institutional-blue group-hover:text-ancestral-gold transition-colors" />
         <span className="hidden sm:inline text-[11px] font-bold uppercase tracking-widest">
@@ -87,15 +87,15 @@ export default function CartDrawer() {
             />
 
             {/* Panel lateral */}
-            <div className="relative z-10 w-full max-w-md bg-paper h-full shadow-2xl flex flex-col border-l border-slate-200">
-              {/* Borde superior Wiphala */}
-              <div className="wiphala-border w-full flex-shrink-0" />
+            <div className="relative z-10 w-full max-w-md bg-paper h-full shadow-2xl flex flex-col border-l border-stone-300">
+              {/* Línea superior tierra andina */}
+              <div className="h-1 w-full bg-ancestral-gold flex-shrink-0" />
 
               {/* Cabecera del Carrito */}
-              <div className="px-6 py-5 bg-white border-b border-slate-200 flex items-center justify-between">
+              <div className="px-6 py-5 bg-white border-b border-stone-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-institutional-blue text-white flex items-center justify-center">
-                    <ShoppingBag className="w-5 h-5 text-ancestral-gold" />
+                    <ShoppingBag className="w-5 h-5 text-andean-wheat" />
                   </div>
                   <div>
                     <h2
@@ -104,7 +104,7 @@ export default function CartDrawer() {
                     >
                       Tu Canasta Comunitaria
                     </h2>
-                    <p className="text-xs text-slate-500 font-serif">
+                    <p className="text-xs text-stone-500 font-serif">
                       {itemCount}{' '}
                       {itemCount === 1 ? 'producto seleccionado' : 'productos seleccionados'}
                     </p>
@@ -114,7 +114,7 @@ export default function CartDrawer() {
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Cerrar carrito"
-                  className="p-2 text-slate-400 hover:text-institutional-blue transition-colors cursor-pointer"
+                  className="p-2 text-stone-400 hover:text-institutional-blue transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -122,9 +122,9 @@ export default function CartDrawer() {
 
               {/* Barra de progreso hacia envío gratuito */}
               {items.length > 0 && (
-                <div className="px-6 py-3 bg-institutional-blue/5 border-b border-slate-200">
+                <div className="px-6 py-3 bg-institutional-blue/5 border-b border-stone-200">
                   {remainingForFreeShipping > 0 ? (
-                    <p className="text-xs text-slate-700 font-serif">
+                    <p className="text-xs text-stone-700 font-serif">
                       Agrega{' '}
                       <strong className="text-institutional-blue font-sans">
                         ${remainingForFreeShipping.toFixed(2)}
@@ -150,7 +150,7 @@ export default function CartDrawer() {
                     <h3 className="text-lg font-bold text-institutional-blue mb-2">
                       Tu carrito está vacío
                     </h3>
-                    <p className="text-sm text-slate-600 font-serif max-w-xs mb-8">
+                    <p className="text-sm text-stone-600 font-serif max-w-xs mb-8">
                       Explora nuestros quesos artesanales Inti Churi, derivados lácteos y cosechas andinas.
                     </p>
                     <a
@@ -166,12 +166,12 @@ export default function CartDrawer() {
                   items.map((item) => (
                     <div
                       key={item.cartItemId}
-                      className="bg-white border border-slate-200 p-4 flex gap-4 hover:border-ancestral-gold/50 transition-colors"
+                      className="bg-white border border-stone-200 p-4 flex gap-4 hover:border-ancestral-gold/50 transition-colors"
                     >
                       <a
                         href={`/tienda/${item.slug}/`}
                         onClick={closeDrawer}
-                        className="w-20 h-20 bg-slate-100 flex-shrink-0 overflow-hidden block"
+                        className="w-20 h-20 bg-stone-100 flex-shrink-0 overflow-hidden block"
                       >
                         <img
                           src={item.image}
@@ -193,7 +193,7 @@ export default function CartDrawer() {
                             type="button"
                             onClick={() => removeItem(item.cartItemId)}
                             aria-label={`Eliminar ${item.name}`}
-                            className="text-slate-400 hover:text-red-600 transition-colors p-0.5 cursor-pointer"
+                            className="text-stone-400 hover:text-red-600 transition-colors p-0.5 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -205,16 +205,16 @@ export default function CartDrawer() {
 
                         <div className="flex items-center justify-between mt-2">
                           {/* Selector de Cantidad */}
-                          <div className="inline-flex items-center border border-slate-200 bg-paper">
+                          <div className="inline-flex items-center border border-stone-200 bg-paper">
                             <button
                               type="button"
                               onClick={() =>
                                 updateQuantity(item.cartItemId, item.quantity - 1)
                               }
                               aria-label="Disminuir cantidad"
-                              className="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
+                              className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-200 transition-colors cursor-pointer"
                             >
-                              <Minus className="w-3 h-3" />
+                              <Minus className="w-3.5 h-3.5" />
                             </button>
                             <span className="w-8 text-center text-xs font-bold text-institutional-blue">
                               {item.quantity}
@@ -226,9 +226,9 @@ export default function CartDrawer() {
                               }
                               disabled={item.quantity >= item.maxStock}
                               aria-label="Aumentar cantidad"
-                              className="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-200 disabled:opacity-40 transition-colors cursor-pointer"
+                              className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-200 disabled:opacity-40 transition-colors cursor-pointer"
                             >
-                              <Plus className="w-3 h-3" />
+                              <Plus className="w-3.5 h-3.5" />
                             </button>
                           </div>
 
@@ -237,7 +237,7 @@ export default function CartDrawer() {
                             <p className="text-sm font-bold text-institutional-blue">
                               ${(item.unitPrice * item.quantity).toFixed(2)}
                             </p>
-                            <p className="text-[10px] text-slate-400">
+                            <p className="text-[10px] text-stone-400">
                               ${item.unitPrice.toFixed(2)} c/u
                             </p>
                           </div>
@@ -250,15 +250,15 @@ export default function CartDrawer() {
 
               {/* Pie del Carrito */}
               {items.length > 0 && (
-                <div className="p-6 bg-white border-t border-slate-200 space-y-4">
+                <div className="p-6 bg-white border-t border-stone-200 space-y-4">
                   <div className="space-y-2">
-                    <div className="flex justify-between text-xs text-slate-500 uppercase tracking-wider">
+                    <div className="flex justify-between text-xs text-stone-500 uppercase tracking-wider">
                       <span>Subtotal ({itemCount} ítems)</span>
-                      <span className="font-bold text-slate-800">
+                      <span className="font-bold text-stone-800">
                         ${subtotal.toFixed(2)} USD
                       </span>
                     </div>
-                    <div className="flex justify-between text-base font-bold text-institutional-blue pt-2 border-t border-slate-100">
+                    <div className="flex justify-between text-base font-bold text-institutional-blue pt-2 border-t border-stone-100">
                       <span>Total Estimado</span>
                       <span className="text-ancestral-gold text-xl">
                         ${subtotal.toFixed(2)} USD
@@ -266,7 +266,7 @@ export default function CartDrawer() {
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-slate-500 font-serif">
+                  <p className="text-[11px] text-stone-500 font-serif">
                     Pago directo mediante transferencia bancaria y subida de comprobante en el Checkout.
                   </p>
 
@@ -291,7 +291,7 @@ export default function CartDrawer() {
                       <button
                         type="button"
                         onClick={clearCart}
-                        className="text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
+                        className="text-[11px] font-bold uppercase tracking-widest text-stone-400 hover:text-red-600 transition-colors cursor-pointer"
                       >
                         Vaciar Carrito
                       </button>

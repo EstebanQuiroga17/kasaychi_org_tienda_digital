@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import FadeIn from '../../components/ui/FadeIn.tsx';
 import StaggerContainer, { StaggerItem } from '../../components/ui/StaggerContainer.tsx';
@@ -91,7 +91,7 @@ const festivities = [
   </section>
 
   <!-- Festivities Grid -->
-  <section class="py-20 bg-paper border-b border-slate-200">
+  <section class="py-20 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <FadeIn client:load>
@@ -105,7 +105,7 @@ const festivities = [
       <StaggerContainer client:load className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {festivities.map((festivity) => (
           <StaggerItem client:load>
-            <article class="group bg-white overflow-hidden border border-slate-200 hover:border-ancestral-gold/50 transition-all duration-500 hover:-translate-y-2">
+            <article class="group bg-white overflow-hidden border border-stone-200 hover:border-ancestral-gold/50 transition-all duration-500 hover:-translate-y-2">
               <div class="relative h-48 overflow-hidden">
                 <img 
                   src={festivity.image} 
@@ -124,7 +124,7 @@ const festivities = [
                 <h3 class="text-xl font-bold text-institutional-blue mb-2 group-hover:text-ancestral-gold transition-colors">
                   {festivity.title}
                 </h3>
-                <p class="text-slate-500 text-sm mb-4 font-serif">{festivity.description}</p>
+                <p class="text-stone-500 text-sm mb-4 font-serif">{festivity.description}</p>
                 <button 
                   onclick={`openModal('${festivity.id}')`}
                   class="inline-flex items-center gap-1 text-ancestral-gold font-bold text-xs uppercase tracking-wider hover:gap-2 transition-all"
@@ -161,6 +161,9 @@ const festivities = [
   {festivities.map((festivity) => (
     <div 
       id={`modal-${festivity.id}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={festivity.title}
       class="fixed inset-0 z-50 hidden items-center justify-center bg-institutional-blue/80 backdrop-blur-sm p-4"
       onclick={`closeModal('${festivity.id}')`}
     >
@@ -169,8 +172,10 @@ const festivities = [
         onclick="event.stopPropagation()"
       >
         <button 
+          type="button"
+          aria-label={`Cerrar información de ${festivity.title}`}
           onclick={`closeModal('${festivity.id}')`}
-          class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 hover:bg-white flex items-center justify-center transition-colors"
+          class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 hover:bg-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-5 h-5 text-institutional-blue" />
         </button>
@@ -192,7 +197,7 @@ const festivities = [
           <h3 class="text-2xl font-bold text-institutional-blue mb-4">{festivity.title}</h3>
           <div class="prose prose-slate max-w-none">
             {festivity.fullDescription.split('\n\n').map((paragraph) => (
-              <p class="text-slate-600 leading-relaxed mb-4 font-serif">{paragraph.trim()}</p>
+              <p class="text-stone-600 leading-relaxed mb-4 font-serif">{paragraph.trim()}</p>
             ))}
           </div>
         </div>

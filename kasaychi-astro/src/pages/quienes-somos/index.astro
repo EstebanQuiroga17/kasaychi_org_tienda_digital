@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import FadeIn from '../../components/ui/FadeIn.tsx';
 import StaggerContainer, { StaggerItem } from '../../components/ui/StaggerContainer.tsx';
@@ -49,13 +49,13 @@ const stats = [
   </section>
 
   <!-- Stats Bar -->
-  <section class="bg-white border-y border-slate-200">
+  <section class="bg-white border-y border-stone-200">
     <div class="max-w-7xl mx-auto px-8 py-8">
       <div class="grid grid-cols-3 gap-8 text-center">
         {stats.map((stat) => (
           <div>
             <div class="text-2xl md:text-3xl font-bold text-ancestral-gold">{stat.value}</div>
-            <div class="text-slate-600 text-sm uppercase tracking-wider">{stat.label}</div>
+            <div class="text-stone-600 text-sm uppercase tracking-wider">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -68,7 +68,7 @@ const stats = [
       <div class="grid lg:grid-cols-2 gap-12">
         <!-- Mission -->
         <FadeIn client:load direction="left">
-          <div class="bg-white p-8 md:p-12 border border-slate-200 relative overflow-hidden group hover:border-ancestral-gold/50 transition-colors duration-300">
+          <div class="bg-white p-8 md:p-12 border border-stone-200 relative overflow-hidden group hover:border-ancestral-gold/50 transition-colors duration-300">
             <div class="absolute top-0 right-0 p-6 opacity-5">
               <Target className="w-24 h-24 text-institutional-blue" />
             </div>
@@ -78,7 +78,7 @@ const stats = [
               </div>
               <span class="text-xs font-bold uppercase tracking-[0.3em] text-ancestral-gold mb-4 block">Propósito</span>
               <h2 class="text-3xl font-bold text-institutional-blue mb-4">Nuestra Misión</h2>
-              <p class="text-slate-600 leading-relaxed text-lg font-serif">
+              <p class="text-stone-600 leading-relaxed text-lg font-serif">
                 Fortalecer nuestra identidad cultural Kichwa mediante la preservación de nuestras tradiciones, 
                 el fortalecimiento de la educación bilingüe y el desarrollo sostenible de proyectos productivos 
                 que beneficien a toda la comunidad.
@@ -89,7 +89,7 @@ const stats = [
         
         <!-- Vision -->
         <FadeIn client:load direction="right">
-          <div class="bg-white p-8 md:p-12 border border-slate-200 relative overflow-hidden group hover:border-ancestral-gold/50 transition-colors duration-300">
+          <div class="bg-white p-8 md:p-12 border border-stone-200 relative overflow-hidden group hover:border-ancestral-gold/50 transition-colors duration-300">
             <div class="absolute top-0 right-0 p-6 opacity-5">
               <Eye className="w-24 h-24 text-institutional-blue" />
             </div>
@@ -99,7 +99,7 @@ const stats = [
               </div>
               <span class="text-xs font-bold uppercase tracking-[0.3em] text-ancestral-gold mb-4 block">Futuro</span>
               <h2 class="text-3xl font-bold text-institutional-blue mb-4">Nuestra Visión</h2>
-              <p class="text-slate-600 leading-relaxed text-lg font-serif">
+              <p class="text-stone-600 leading-relaxed text-lg font-serif">
                 Ser una comunidad referente en la región por nuestra organización, cultura viva y desarrollo 
                 armónico con la naturaleza. Un lugar donde las nuevas generaciones encuentren orgullo en sus raíces 
                 y herramientas para su futuro.
@@ -112,7 +112,7 @@ const stats = [
   </section>
 
   <!-- Values Section -->
-  <section class="py-20 bg-white border-t border-slate-200">
+  <section class="py-20 bg-white border-t border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <FadeIn client:load>
@@ -124,12 +124,12 @@ const stats = [
       <StaggerContainer client:load className="grid md:grid-cols-3 gap-8">
         {values.map((value) => (
           <StaggerItem client:load>
-            <div class="bg-paper p-8 border border-slate-200 hover:border-ancestral-gold/50 transition-all duration-300 group">
+            <div class="bg-paper p-8 border border-stone-200 hover:border-ancestral-gold/50 transition-all duration-300 group">
               <div class="w-14 h-14 bg-institutional-blue/10 flex items-center justify-center mb-6 group-hover:bg-ancestral-gold/10 transition-colors">
                 <value.icon className="w-7 h-7 text-institutional-blue group-hover:text-ancestral-gold transition-colors" />
               </div>
               <h3 class="text-xl font-bold text-institutional-blue mb-3">{value.title}</h3>
-              <p class="text-slate-600 leading-relaxed font-serif">{value.description}</p>
+              <p class="text-stone-600 leading-relaxed font-serif">{value.description}</p>
             </div>
           </StaggerItem>
         ))}
@@ -168,7 +168,7 @@ const stats = [
               <img 
                 src="/images/fondoLejano.jpg" 
                 alt="Paisaje de Kasaychi"
-                class="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                class="w-full aspect-[4/3] object-cover transition-all duration-700"
               />
             </div>
           </div>
@@ -178,12 +178,12 @@ const stats = [
   </section>
 
   <!-- CTA Section -->
-  <section class="py-20 bg-paper border-t border-slate-200">
+  <section class="py-20 bg-paper border-t border-stone-200">
     <div class="max-w-4xl mx-auto px-8 text-center">
       <FadeIn client:load>
         <span class="text-xs font-bold uppercase tracking-[0.3em] text-ancestral-gold mb-4 block">Explorar</span>
         <h2 class="text-3xl md:text-4xl font-bold mb-6 text-institutional-blue">¿Quieres conocer más?</h2>
-        <p class="text-lg text-slate-600 mb-8 font-serif">
+        <p class="text-lg text-stone-600 mb-8 font-serif">
           Explora nuestra historia completa y descubre los momentos que han definido nuestra comunidad.
         </p>
         <a 

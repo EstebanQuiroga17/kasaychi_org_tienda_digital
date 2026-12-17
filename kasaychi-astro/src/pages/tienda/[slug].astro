@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import ProductDetailActions from '../../components/store/ProductDetailActions.tsx';
 import { getAllProducts, getRelatedProducts } from '../../services/productService';
@@ -54,19 +54,19 @@ const categoryLabel =
   type="product"
 >
   <!-- Breadcrumbs -->
-  <section class="pt-28 pb-6 bg-white border-b border-slate-200">
+  <section class="pt-28 pb-6 bg-white border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8 flex flex-wrap items-center justify-between gap-4">
       <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs uppercase tracking-widest">
-        <a href="/" class="text-slate-400 hover:text-institutional-blue transition-colors">
+        <a href="/" class="text-stone-400 hover:text-institutional-blue transition-colors">
           Inicio
         </a>
-        <span class="text-slate-300">/</span>
-        <a href="/tienda/" class="text-slate-400 hover:text-institutional-blue transition-colors">
+        <span class="text-stone-300">/</span>
+        <a href="/tienda/" class="text-stone-400 hover:text-institutional-blue transition-colors">
           Tienda
         </a>
-        <span class="text-slate-300">/</span>
+        <span class="text-stone-300">/</span>
         <span class="text-ancestral-gold font-bold">{categoryLabel}</span>
-        <span class="text-slate-300 hidden sm:inline">/</span>
+        <span class="text-stone-300 hidden sm:inline">/</span>
         <span class="text-institutional-blue font-bold hidden sm:inline truncate max-w-xs">
           {product.name}
         </span>
@@ -83,14 +83,14 @@ const categoryLabel =
   </section>
 
   <!-- Sección Principal: Galería + Isla de Selección y Compra -->
-  <section class="py-12 md:py-16 bg-paper border-b border-slate-200">
+  <section class="py-12 md:py-16 bg-paper border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <ProductDetailActions client:load product={product} />
     </div>
   </section>
 
   <!-- Ficha Técnica de Origen e Ingredientes -->
-  <section class="py-16 bg-white border-b border-slate-200">
+  <section class="py-16 bg-white border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
         <!-- Especificaciones Técnicas -->
@@ -103,12 +103,12 @@ const categoryLabel =
           </h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div class="bg-paper border border-slate-200 p-5 flex items-start gap-4">
+            <div class="bg-paper border border-stone-200 p-5 flex items-start gap-4">
               <div class="w-10 h-10 bg-institutional-blue text-ancestral-gold flex items-center justify-center flex-shrink-0">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">
                   Origen Comunitario
                 </h3>
                 <p class="text-sm font-bold text-institutional-blue">
@@ -117,12 +117,12 @@ const categoryLabel =
               </div>
             </div>
 
-            <div class="bg-paper border border-slate-200 p-5 flex items-start gap-4">
+            <div class="bg-paper border border-stone-200 p-5 flex items-start gap-4">
               <div class="w-10 h-10 bg-institutional-blue text-ancestral-gold flex items-center justify-center flex-shrink-0">
                 <Mountain className="w-5 h-5" />
               </div>
               <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">
                   Altitud de Producción
                 </h3>
                 <p class="text-sm font-bold text-institutional-blue">
@@ -131,12 +131,12 @@ const categoryLabel =
               </div>
             </div>
 
-            <div class="bg-paper border border-slate-200 p-5 flex items-start gap-4">
+            <div class="bg-paper border border-stone-200 p-5 flex items-start gap-4">
               <div class="w-10 h-10 bg-institutional-blue text-ancestral-gold flex items-center justify-center flex-shrink-0">
                 <ThermometerSnowflake className="w-5 h-5" />
               </div>
               <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">
                   Conservación Recomendada
                 </h3>
                 <p class="text-sm font-bold text-institutional-blue">
@@ -146,12 +146,12 @@ const categoryLabel =
             </div>
 
             {product.specs.maturation && (
-              <div class="bg-paper border border-slate-200 p-5 flex items-start gap-4">
+              <div class="bg-paper border border-stone-200 p-5 flex items-start gap-4">
                 <div class="w-10 h-10 bg-institutional-blue text-ancestral-gold flex items-center justify-center flex-shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">
                     Proceso / Maduración
                   </h3>
                   <p class="text-sm font-bold text-institutional-blue">
@@ -205,7 +205,7 @@ const categoryLabel =
   {relatedProducts.length > 0 && (
     <section class="py-16 md:py-20 bg-paper">
       <div class="max-w-7xl mx-auto px-8">
-        <div class="flex items-end justify-between mb-10 pb-4 border-b border-slate-200">
+        <div class="flex items-end justify-between mb-10 pb-4 border-b border-stone-200">
           <div>
             <span class="text-xs font-bold uppercase tracking-[0.3em] text-ancestral-gold block mb-2">
               Sigue Explorando
@@ -227,9 +227,9 @@ const categoryLabel =
           {relatedProducts.map((rel) => (
             <a
               href={`/tienda/${rel.slug}/`}
-              class="group bg-white border border-slate-200 hover:border-ancestral-gold/60 transition-all duration-300 flex flex-col overflow-hidden shadow-xs hover:shadow-lg"
+              class="group bg-white border border-stone-200 hover:border-ancestral-gold/60 transition-all duration-300 flex flex-col overflow-hidden shadow-xs hover:shadow-lg"
             >
-              <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+              <div class="aspect-[16/10] bg-stone-100 overflow-hidden">
                 <img
                   src={rel.images[0]}
                   alt={rel.name}
@@ -244,10 +244,10 @@ const categoryLabel =
                 <h3 class="text-lg font-bold text-institutional-blue group-hover:text-ancestral-gold transition-colors mb-2">
                   {rel.name}
                 </h3>
-                <p class="text-xs text-slate-600 font-serif line-clamp-2 mb-4 flex-1">
+                <p class="text-xs text-stone-600 font-serif line-clamp-2 mb-4 flex-1">
                   {rel.shortDescription}
                 </p>
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
                   <span class="text-lg font-bold text-institutional-blue">
                     Desde ${rel.price.toFixed(2)} USD
                   </span>
