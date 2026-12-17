@@ -3,33 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import FadeIn from '../../components/ui/FadeIn.tsx';
 import ProductCatalog from '../../components/store/ProductCatalog.tsx';
 import { getAllProducts } from '../../services/productService';
-import { Award, ShieldCheck, Truck, HeartHandshake } from 'lucide-react';
 
 // En tiempo de compilación obtiene los productos desde la capa de servicios (actualmente Mock Temporal -> futuro Supabase)
 const products = await getAllProducts();
-
-const guarantees = [
-  {
-    icon: Award,
-    title: 'Tradición de 70+ Años',
-    description: 'Recetas ancestrales de la familia y comunidad Inti Churi en Guaranda.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Comercio Justo Directo',
-    description: 'El 100% de tu compra beneficia directamente a las 6 comunidades de Kasaychi.',
-  },
-  {
-    icon: Truck,
-    title: 'Cadena de Frío Segura',
-    description: 'Empaque al vacío y despacho refrigerado o retiro directo en nuestra planta.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Pago por Transferencia',
-    description: 'Proceso transparente: transfiere sin recargos y sube tu comprobante en el Checkout.',
-  },
-];
 ---
 
 <Layout
@@ -83,29 +59,6 @@ const guarantees = [
           </div>
         </div>
       </FadeIn>
-    </div>
-  </section>
-
-  <!-- Franja de Garantías Comunitarias -->
-  <section class="bg-white border-b border-stone-200 py-10">
-    <div class="max-w-7xl mx-auto px-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {guarantees.map((item) => (
-          <div class="flex items-start gap-4">
-            <div class="w-11 h-11 bg-ancestral-gold/15 border border-ancestral-gold/30 flex items-center justify-center flex-shrink-0">
-              <item.icon className="w-5 h-5 text-ancestral-gold" />
-            </div>
-            <div>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-institutional-blue mb-1">
-                {item.title}
-              </h2>
-              <p class="text-xs text-stone-600 font-serif leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   </section>
 
