@@ -1,6 +1,6 @@
-# Base de Datos PostgreSQL (3FN) en Docker — Tienda Digital Kasaychi
+# Base de Datos Híbrida PostgreSQL (Relacional 3FN + NoSQL JSONB) en Docker — Tienda Kasaychi
 
-Módulo de base de datos relacional en **Tercera Forma Normal (3FN)** sobre **PostgreSQL 16 (Docker)**, diseñado para integrarse con una arquitectura descentralizada (`Frontend Astro → Backend API REST → PostgreSQL`).
+Módulo de base de datos **Multi-modelo (Relacional ACID en 3FN para transacciones/inventario + Documental `JSONB` con índice `GIN` para atributos polimórficos de productos)** sobre **PostgreSQL 16 (Docker)**, diseñado para una arquitectura descentralizada (`Frontend Astro → Backend API REST → PostgreSQL`).
 
 ---
 
@@ -54,6 +54,7 @@ erDiagram
         varchar name
         text description
         text image_url
+        jsonb attributes "Ficha polimorfica NoSQL con indice GIN"
         boolean is_active
         timestamptz created_at
     }
@@ -63,7 +64,8 @@ erDiagram
         uuid product_id FK
         varchar sku UK
         varchar label
-        int weight_grams
+        numeric measure_value
+        varchar measure_unit "g | kg | ml | l | unidad"
         numeric price
         int stock
         boolean is_active
@@ -159,6 +161,13 @@ DATABASE_URL=postgresql://kasaychi_user:kasaychi_secret_2026@localhost:5432/kasa
   SELECT * FROM vw_catalog_products
   WHERE is_active = TRUE
   ORDER BY total_units_sold DESC, name ASC;
+  ```
+* **Filtrar productos por atributos NoSQL (`JSONB` usando el índice `GIN` con `@>`):**
+  ```sql
+  -- Ej: Buscar quesos pasteurizados o que contengan un ingrediente específico
+  SELECT name, attributes->>'tipo_leche' AS tipo_leche, attributes->>'maduracion_dias' AS dias
+  FROM products
+  WHERE attributes @> '{"pasteurizado": true}'::jsonb;
   ```
 * **Crear pedido + comprobante en una transacción ACID:**
   ```sql

@@ -1,7 +1,7 @@
 -- ============================================================================
--- 01_SCHEMA.SQL - ESQUEMA RELACIONAL EN 3RA FORMA NORMAL (3FN)
+-- 01_SCHEMA.SQL - ESQUEMA HÍBRIDO: NÚCLEO TRANSACCIONAL 3FN + DOCUMENTAL JSONB
 -- Proyecto: Tienda Digital Comunidad Kasaychi - Inti Churi
--- Motor: PostgreSQL 16+ (100% Estándar / Portable en Docker)
+-- Motor: PostgreSQL 16+ (Relacional ACID + NoSQL JSONB con Índice GIN)
 -- ============================================================================
 
 SET client_encoding = 'UTF8';
@@ -41,7 +41,9 @@ CREATE TABLE categories (
 );
 
 -- ============================================================================
--- 3. PRODUCTOS (Sin precios, stock ni banderas derivadas -> 3FN pura)
+-- 3. PRODUCTOS (Híbrido: Datos base relacionales + Ficha polimórfica en JSONB)
+-- `attributes` guarda características variables por tipo de producto (ej. tipo
+-- de leche y maduración en quesos; cepa/grado en vinos; altitud en cosechas).
 -- ============================================================================
 CREATE TABLE products (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -50,19 +52,23 @@ CREATE TABLE products (
   name VARCHAR(150) NOT NULL,
   description TEXT NOT NULL,
   image_url TEXT NOT NULL,
+  attributes JSONB NOT NULL DEFAULT '{}'::jsonb
+    CHECK (jsonb_typeof(attributes) = 'object'),
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ============================================================================
--- 4. SUBVARIANTES DE PRODUCTO (Presentación, Peso, Precio actual y Stock real)
+-- 4. SUBVARIANTES DE PRODUCTO (Medida agnóstica: g, kg, ml, l, unidad + Stock)
 -- ============================================================================
 CREATE TABLE product_variants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   sku VARCHAR(50) NOT NULL UNIQUE,
   label VARCHAR(100) NOT NULL,
-  weight_grams INTEGER NOT NULL CHECK (weight_grams > 0),
+  measure_value NUMERIC(10, 2) NOT NULL CHECK (measure_value > 0),
+  measure_unit VARCHAR(15) NOT NULL
+    CHECK (measure_unit IN ('g', 'kg', 'ml', 'l', 'unidad')),
   price NUMERIC(10, 2) NOT NULL CHECK (price > 0),
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   is_active BOOLEAN NOT NULL DEFAULT TRUE
@@ -81,7 +87,7 @@ CREATE TABLE customers (
 );
 
 -- ============================================================================
--- 6. ÓRDENES / PEDIDOS (Sin subtotales ni totales almacenados -> 3FN pura)
+-- 6. ÓRDENES / PEDIDOS (3FN estricta en capa transaccional)
 -- ============================================================================
 CREATE TABLE orders (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -98,7 +104,6 @@ CREATE TABLE orders (
   notes TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-  -- Regla de integridad: Si es envío a domicilio, provincia, ciudad y dirección son obligatorias
   CONSTRAINT chk_orders_shipping_address CHECK (
     delivery_method = 'pickup_community'
     OR (
@@ -136,9 +141,11 @@ CREATE TABLE payment_receipts (
 );
 
 -- ============================================================================
--- 9. ÍNDICES PARA LLAVES FORÁNEAS Y CONSULTAS FRECUENTES
+-- 9. ÍNDICES RELACIONALES (B-TREE) Y NO-RELACIONALES (GIN PARA JSONB)
 -- ============================================================================
 CREATE INDEX idx_products_category_id ON products(category_id);
+-- Índice Invertido Generalizado (GIN) para búsquedas rápidas dentro del documento JSONB
+CREATE INDEX idx_products_attributes_gin ON products USING GIN (attributes jsonb_path_ops);
 CREATE INDEX idx_variants_product_id ON product_variants(product_id);
 CREATE INDEX idx_orders_customer_id ON orders(customer_id);
 CREATE INDEX idx_orders_status_created ON orders(status, created_at DESC);

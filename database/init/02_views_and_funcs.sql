@@ -26,6 +26,7 @@ SELECT
   p.name,
   p.description,
   p.image_url,
+  p.attributes,
   p.is_active,
   p.created_at,
   c.id AS category_id,
