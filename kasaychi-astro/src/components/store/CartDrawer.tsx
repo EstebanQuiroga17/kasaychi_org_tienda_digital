@@ -170,7 +170,7 @@ export default function CartDrawer() {
                     >
                       {/* Imagen visual protagonista estilo Marketplace (120px+ en desktop, aspect-square) */}
                       <a
-                        href={`/tienda/${item.slug}/`}
+                        href={`/tienda/ver/?slug=${encodeURIComponent(item.slug)}`}
                         onClick={closeDrawer}
                         className="w-full sm:w-28 sm:h-28 md:w-32 md:h-32 aspect-square bg-stone-50 border border-stone-100 flex-shrink-0 overflow-hidden block relative rounded-xs"
                       >
@@ -186,7 +186,7 @@ export default function CartDrawer() {
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <a
-                              href={`/tienda/${item.slug}/`}
+                              href={`/tienda/ver/?slug=${encodeURIComponent(item.slug)}`}
                               onClick={closeDrawer}
                               className="text-sm sm:text-base font-bold text-institutional-blue hover:text-ancestral-gold transition-colors leading-snug line-clamp-2 block"
                             >

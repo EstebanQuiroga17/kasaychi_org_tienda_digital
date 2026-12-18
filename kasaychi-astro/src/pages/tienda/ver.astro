@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DynamicProductView from '../../components/store/DynamicProductView.tsx';
+import { ArrowLeft } from 'lucide-react';
+---
+
+<Layout
+  title="Detalle de Producto | Tienda Kasaychi"
+  description="Ficha completa, presentaciones disponibles y compra directa en la Tienda Digital Comunidad Kasaychi."
+>
+  <section class="pt-28 pb-6 bg-white border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-8 flex items-center justify-between gap-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs uppercase tracking-widest">
+        <a href="/" class="text-stone-400 hover:text-institutional-blue transition-colors">
+          Inicio
+        </a>
+        <span class="text-stone-300">/</span>
+        <a href="/tienda/" class="text-stone-400 hover:text-institutional-blue transition-colors">
+          Tienda
+        </a>
+        <span class="text-stone-300">/</span>
+        <span class="text-ancestral-gold font-bold">Detalle de Producto</span>
+      </nav>
+
+      <a
+        href="/tienda/"
+        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-institutional-blue hover:text-ancestral-gold transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Volver al Catálogo
+      </a>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-16 bg-paper min-h-[60vh]">
+    <div class="max-w-7xl mx-auto px-8">
+      <DynamicProductView client:load />
+    </div>
+  </section>
+</Layout>

@@ -18,13 +18,18 @@
 
 export type ProductCategory = 'quesos' | 'lacteos' | 'agricultura';
 
+export type MeasureUnit = 'g' | 'kg' | 'ml' | 'l' | 'unidad';
+
 export interface ProductVariant {
   id: string;
   label: string;       // Ej: "500 g", "1 Kg", "Rueda Familiar (2.2 Kg)"
-  weightGrams: number;
+  weightGrams?: number;
+  measureValue?: number;
+  measureUnit?: MeasureUnit;
   price: number;       // Precio en USD
   stock: number;
   sku: string;
+  isActive?: boolean;
 }
 
 export interface ProductSpecs {
@@ -53,6 +58,8 @@ export interface Product {
   rating: number;
   reviewsCount: number;
   specs: ProductSpecs;
+  attributes?: Record<string, unknown>;
+  totalUnitsSold?: number;
 }
 
 export interface CartItem {

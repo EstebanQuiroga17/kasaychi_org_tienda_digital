@@ -2,10 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import FadeIn from '../../components/ui/FadeIn.tsx';
 import ProductCatalog from '../../components/store/ProductCatalog.tsx';
-import { getAllProducts } from '../../services/productService';
-
-// En tiempo de compilación obtiene los productos desde la capa de servicios (actualmente Mock Temporal -> futuro Supabase)
-const products = await getAllProducts();
 ---
 
 <Layout
@@ -65,7 +61,7 @@ const products = await getAllProducts();
   <!-- Catálogo Interactivo con Filtros (Isla de React) -->
   <section id="catalogo-productos" class="py-16 md:py-24 bg-paper">
     <div class="max-w-7xl mx-auto px-8">
-      <ProductCatalog client:load initialProducts={products} />
+      <ProductCatalog client:load />
     </div>
   </section>
 </Layout>

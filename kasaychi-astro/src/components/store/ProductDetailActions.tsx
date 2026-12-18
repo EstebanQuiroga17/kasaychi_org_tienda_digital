@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useState, useEffect } from 'react';
 import {
   ShoppingBag,
   Plus,
@@ -7,26 +7,46 @@ import {
   ArrowRight,
   ShieldCheck,
   Truck,
-  Sparkles,
 } from 'lucide-react';
 import type { Product } from '../../types/store';
 import { useCart } from '../../lib/cartStore';
+import { fetchLiveProductBySlug } from '../../services/productService';
 
 interface ProductDetailActionsProps {
   product: Product;
 }
 
 export default function ProductDetailActions({
-  product,
+  product: initialProduct,
 }: ProductDetailActionsProps) {
   const { addItem } = useCart();
 
-  const [selectedImage, setSelectedImage] = useState(product.images[0]);
+  const [product, setProduct] = useState<Product>(initialProduct);
+  const [selectedImage, setSelectedImage] = useState(initialProduct.images[0]);
   const [selectedVariantId, setSelectedVariantId] = useState(
-    product.variants[0]?.id ?? ''
+    initialProduct.variants[0]?.id ?? ''
   );
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
+
+  // Sincroniza en vivo con PostgreSQL para obtener precios, stock y UUIDs reales
+  useEffect(() => {
+    let cancelled = false;
+    fetchLiveProductBySlug(initialProduct.slug)
+      .then((live) => {
+        if (!cancelled) {
+          setProduct(live);
+          setSelectedImage(live.images[0]);
+          setSelectedVariantId(live.variants[0]?.id ?? '');
+        }
+      })
+      .catch(() => {
+        // Mantiene initialProduct si el backend no está disponible
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialProduct.slug]);
 
   const activeVariant =
     product.variants.find((v) => v.id === selectedVariantId) ??

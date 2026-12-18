@@ -1,52 +1,96 @@
-﻿import { useState, useMemo } from 'react';
+﻿import { useState, useMemo, useEffect } from 'react';
 import {
   Search,
   SlidersHorizontal,
-  Star,
   ShoppingBag,
   Check,
   Eye,
   RotateCcw,
   Sparkles,
   X,
+  AlertCircle,
 } from 'lucide-react';
-import type { Product, ProductCategory } from '../../types/store';
-import { PRODUCT_CATEGORIES } from '../../data/products';
+import type { Product } from '../../types/store';
+import type { ApiCategory } from '../../lib/apiClient';
 import { useCart } from '../../lib/cartStore';
+import {
+  fetchLiveCategories,
+  fetchLiveProducts,
+} from '../../services/productService';
 
 interface ProductCatalogProps {
-  initialProducts: Product[];
+  initialProducts?: Product[];
 }
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating-desc';
 type PriceFilter = 'all' | 'under-5' | '5-to-10' | 'over-10';
 
-export default function ProductCatalog({ initialProducts }: ProductCatalogProps) {
+export default function ProductCatalog({
+  initialProducts = [],
+}: ProductCatalogProps) {
   const { addItem } = useCart();
 
-  const [selectedCategory, setSelectedCategory] = useState<'all' | ProductCategory>('all');
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [categories, setCategories] = useState<ApiCategory[]>([]);
+  const [loading, setLoading] = useState(initialProducts.length === 0);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [priceFilter, setPriceFilter] = useState<PriceFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
-  // Guarda qué variante está seleccionada en cada tarjeta del catálogo
-  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
-  // Feedback temporal al agregar un producto
+  const [selectedVariants] = useState<Record<string, string>>({});
   const [justAddedMap, setJustAddedMap] = useState<Record<string, boolean>>({});
-  // Modal para que el cliente elija la variante al momento de agregar
   const [variantModalProduct, setVariantModalProduct] = useState<Product | null>(null);
 
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setLoadError(null);
+
+    Promise.all([fetchLiveProducts(), fetchLiveCategories()])
+      .then(([liveProducts, liveCategories]) => {
+        if (!cancelled) {
+          setProducts(liveProducts);
+          setCategories(liveCategories);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setLoadError(
+            err instanceof Error
+              ? err.message
+              : 'No se pudo conectar con el servidor de productos.'
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const categoryTabs = useMemo(() => {
+    return [
+      { id: 'all', label: 'Todos los Productos' },
+      ...categories.map((cat) => ({ id: cat.slug, label: cat.name })),
+    ];
+  }, [categories]);
+
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: initialProducts.length };
-    for (const prod of initialProducts) {
+    const counts: Record<string, number> = { all: products.length };
+    for (const prod of products) {
       counts[prod.category] = (counts[prod.category] || 0) + 1;
     }
     return counts;
-  }, [initialProducts]);
+  }, [products]);
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    const filtered = initialProducts.filter((product) => {
+    const filtered = products.filter((product) => {
       if (selectedCategory !== 'all' && product.category !== selectedCategory) {
         return false;
       }
@@ -57,7 +101,10 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
         const matchesIngredients = product.specs.ingredients.some((ing) =>
           ing.toLowerCase().includes(query)
         );
-        if (!matchesName && !matchesDesc && !matchesIngredients) {
+        const matchesAttrs = product.attributes
+          ? JSON.stringify(product.attributes).toLowerCase().includes(query)
+          : false;
+        if (!matchesName && !matchesDesc && !matchesIngredients && !matchesAttrs) {
           return false;
         }
       }
@@ -77,7 +124,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
 
     return [...filtered].sort((a, b) => {
       if (sortBy === 'featured') {
-        return Number(b.featured) - Number(a.featured);
+        return (b.totalUnitsSold ?? 0) - (a.totalUnitsSold ?? 0) || Number(b.featured) - Number(a.featured);
       }
       if (sortBy === 'price-asc') {
         return a.price - b.price;
@@ -91,7 +138,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
       return 0;
     });
   }, [
-    initialProducts,
+    products,
     selectedCategory,
     searchQuery,
     priceFilter,
@@ -147,7 +194,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
       <div className="bg-white border border-stone-200 p-6 md:p-8 mb-12 shadow-xs">
         {/* Pestañas de Categoría */}
         <div className="flex flex-wrap gap-2 pb-6 mb-6 border-b border-stone-200">
-          {PRODUCT_CATEGORIES.map((cat) => {
+          {categoryTabs.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
               <button
@@ -243,7 +290,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
             <strong className="text-institutional-blue">
               {filteredProducts.length}
             </strong>{' '}
-            de {initialProducts.length} productos comunitarios
+            de {products.length} productos comunitarios
           </span>
           <span className="inline-flex items-center gap-1.5 text-[11px] text-ancestral-gold font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -253,7 +300,21 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
       </div>
 
       {/* Grilla de Productos */}
-      {filteredProducts.length === 0 ? (
+      {loading ? (
+        <div className="bg-white border border-stone-200 p-12 text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-institutional-blue">
+            Cargando catálogo comunitario desde el servidor...
+          </p>
+        </div>
+      ) : loadError ? (
+        <div className="bg-white border border-stone-200 p-12 text-center">
+          <AlertCircle className="w-8 h-8 text-ancestral-gold mx-auto mb-3" />
+          <p className="text-lg font-bold text-institutional-blue mb-2">
+            No se pudo cargar el catálogo
+          </p>
+          <p className="text-sm text-stone-600 font-serif">{loadError}</p>
+        </div>
+      ) : filteredProducts.length === 0 ? (
         <div className="bg-white border border-stone-200 p-12 text-center">
           <p className="text-xl font-bold text-institutional-blue mb-2">
             No encontramos productos con esos filtros
@@ -282,7 +343,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
               >
                 {/* Fotografía Protagonista del Producto (Estilo Marketplace) */}
                 <a
-                  href={`/tienda/${product.slug}/`}
+                  href={`/tienda/ver/?slug=${encodeURIComponent(product.slug)}`}
                   className="relative aspect-square sm:aspect-[4/3] bg-stone-50 overflow-hidden block"
                 >
                   <img
@@ -297,7 +358,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                 <div className="p-5 flex flex-col flex-1 justify-between gap-4">
                   <div>
                     <a
-                      href={`/tienda/${product.slug}/`}
+                      href={`/tienda/ver/?slug=${encodeURIComponent(product.slug)}`}
                       className="block group-hover:text-ancestral-gold transition-colors"
                     >
                       <h3 className="text-base sm:text-lg font-bold text-institutional-blue leading-snug line-clamp-2">
@@ -318,7 +379,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
                   {/* Acciones */}
                   <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
                     <a
-                      href={`/tienda/${product.slug}/`}
+                      href={`/tienda/ver/?slug=${encodeURIComponent(product.slug)}`}
                       title="Ver ficha completa del producto"
                       className="p-3 border border-stone-200 text-institutional-blue hover:border-ancestral-gold hover:text-ancestral-gold transition-colors"
                     >
@@ -416,7 +477,7 @@ export default function ProductCatalog({ initialProducts }: ProductCatalogProps)
 
             <div className="pt-3 border-t border-stone-100 text-center">
               <a
-                href={`/tienda/${variantModalProduct.slug}/`}
+                href={`/tienda/ver/?slug=${encodeURIComponent(variantModalProduct.slug)}`}
                 className="text-xs font-bold uppercase tracking-widest text-ancestral-gold hover:text-institutional-blue transition-colors"
               >
                 Ver ficha completa del producto →

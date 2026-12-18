@@ -18,7 +18,7 @@ import {
   Minus,
 } from 'lucide-react';
 import type { CustomerInfo, Order } from '../../types/store';
-import { MOCK_BANK_ACCOUNTS } from '../../data/products';
+import { BANK_ACCOUNTS } from '../../config/storeConfig';
 import { useCart } from '../../lib/cartStore';
 import { calculateOrderTotals, createOrder } from '../../services/orderService';
 
@@ -60,7 +60,7 @@ export default function CheckoutFlow() {
   });
 
   const [selectedBankId, setSelectedBankId] = useState<string>(
-    MOCK_BANK_ACCOUNTS[0]?.id ?? ''
+    BANK_ACCOUNTS[0]?.id ?? ''
   );
   const [referenceNumber, setReferenceNumber] = useState('');
   const [transferDate, setTransferDate] = useState(
@@ -80,8 +80,8 @@ export default function CheckoutFlow() {
 
   const totals = calculateOrderTotals(items, customer.deliveryMethod);
   const selectedBank =
-    MOCK_BANK_ACCOUNTS.find((b) => b.id === selectedBankId) ??
-    MOCK_BANK_ACCOUNTS[0];
+    BANK_ACCOUNTS.find((b) => b.id === selectedBankId) ??
+    BANK_ACCOUNTS[0];
 
   const handleCustomerField = (
     field: keyof CustomerInfo,
@@ -725,7 +725,7 @@ export default function CheckoutFlow() {
               Selecciona la entidad bancaria donde transferiste:
             </span>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {MOCK_BANK_ACCOUNTS.map((account) => {
+              {BANK_ACCOUNTS.map((account) => {
                 const isSelected = account.id === selectedBank.id;
                 return (
                   <div
